@@ -168,18 +168,13 @@ if ($kind === 'rental') {
         'contact_name' => 120,
         'email' => 160,
         'phone' => 40,
-        'pickup_address' => 240,
         'pickup_zip' => 16,
-        'delivery_address' => 240,
         'delivery_zip' => 16,
-        'pickup_date' => 32,
-        'delivery_date' => 32,
+        'pickup_datetime' => 32,
+        'delivery_deadline' => 32,
         'service_type' => 80,
         'weight_lbs' => 24,
-        'pieces' => 16,
-        'length_in' => 16,
-        'width_in' => 16,
-        'height_in' => 16,
+        'pieces_dimensions' => 240,
         'freight_description' => 2000,
     ]);
 
@@ -202,21 +197,40 @@ if ($kind === 'rental') {
         exit;
     }
 
-    foreach (['weight_lbs', 'pieces', 'length_in', 'width_in', 'height_in'] as $numeric) {
-        if (!is_numeric($required[$numeric]) || (float) $required[$numeric] <= 0) {
-            http_response_code(422);
-            echo json_encode(['ok' => false, 'error' => 'numeric', 'field' => $numeric]);
-            exit;
+    if (!is_numeric($required['weight_lbs']) || (float) $required['weight_lbs'] <= 0) {
+        http_response_code(422);
+        echo json_encode(['ok' => false, 'error' => 'numeric', 'field' => 'weight_lbs']);
+        exit;
+    }
+
+    $parseStamp = static function (string $value): ?DateTime {
+        foreach (['Y-m-d\TH:i', 'Y-m-d\TH:i:s'] as $format) {
+            $parsed = DateTime::createFromFormat($format, $value);
+            if ($parsed && $parsed->format($format) === $value) {
+                return $parsed;
+            }
         }
+        return null;
+    };
+    $pickup = $parseStamp($required['pickup_datetime']);
+    $deadline = $parseStamp($required['delivery_deadline']);
+    if (!$pickup || !$deadline) {
+        http_response_code(422);
+        echo json_encode(['ok' => false, 'error' => 'datetime']);
+        exit;
+    }
+
+    if ($required['delivery_deadline'] < $required['pickup_datetime']) {
+        http_response_code(422);
+        echo json_encode(['ok' => false, 'error' => 'date_order']);
+        exit;
     }
 
     $optional = [
-        'pallets' => 16,
+        'has_handling' => 8,
         'loading_requirements' => 500,
         'unloading_requirements' => 500,
         'forklift' => 40,
-        'delivery_deadline' => 80,
-        'notes' => 2000,
     ];
 
     $reply = $required['email'];
