@@ -19,7 +19,7 @@ if ($method !== 'POST') {
 }
 
 $raw = file_get_contents('php://input') ?: '';
-if (strlen($raw) > 20000) {
+if (strlen($raw) > 40000) {
     http_response_code(413);
     echo json_encode(['ok' => false, 'error' => 'too_large']);
     exit;
@@ -30,9 +30,15 @@ if (!is_array($data)) {
     $data = $_POST;
 }
 
-// Honeypot anti-spam
 if (!empty($data['website'])) {
     echo json_encode(['ok' => true]);
+    exit;
+}
+
+$started = (int) ($data['form_started'] ?? 0);
+if ($started > 0 && (time() - $started) < 3) {
+    http_response_code(429);
+    echo json_encode(['ok' => false, 'error' => 'slow']);
     exit;
 }
 
@@ -42,7 +48,20 @@ function clean(mixed $value, int $max = 2000): string {
     return mb_substr($text, 0, $max);
 }
 
-// Destino de los correos
+function require_fields(array $data, array $fields): array {
+    $out = [];
+    foreach ($fields as $field => $max) {
+        $value = clean($data[$field] ?? '', $max);
+        if ($value === '') {
+            http_response_code(422);
+            echo json_encode(['ok' => false, 'error' => 'missing', 'field' => $field]);
+            exit;
+        }
+        $out[$field] = $value;
+    }
+    return $out;
+}
+
 $to = 'admin@papstexaslogistics.com';
 
 function send_via_formsubmit(string $to, array $payload, string $origin): ?array {
@@ -81,73 +100,140 @@ function send_via_formsubmit(string $to, array $payload, string $origin): ?array
     return is_array($fs) ? $fs : ['success' => false, 'http' => $httpCode];
 }
 
-$kind  = clean($data['form'] ?? '', 20);
+$kind = clean($data['form'] ?? '', 20);
 $reply = '';
 $fsPayload = [
     '_captcha'  => 'false',
     '_template' => 'table',
 ];
 
-if ($kind === 'quote') {
-    $pickup    = clean($data['pickup_zip']   ?? '', 16);
-    $dropoff   = clean($data['dropoff_zip']  ?? '', 16);
-    $commodity = clean($data['commodity']    ?? '', 80);
-    $weight    = clean($data['weight_lbs']   ?? '', 24);
-    $date      = clean($data['pickup_date']  ?? '', 32);
-    $contact   = clean($data['contact']      ?? '', 120);
-    $notes     = clean($data['notes']        ?? '', 2000);
+if ($kind === 'rental') {
+    $required = require_fields($data, [
+        'contact_name' => 120,
+        'email' => 160,
+        'phone' => 40,
+        'start_date' => 32,
+        'end_date' => 32,
+        'city' => 120,
+        'intended_use' => 2000,
+    ]);
 
-    if ($pickup === '' || $dropoff === '' || $commodity === '' || $weight === '' || $date === '' || $contact === '') {
+    if (!filter_var($required['email'], FILTER_VALIDATE_EMAIL)) {
         http_response_code(422);
-        echo json_encode(['ok' => false, 'error' => 'missing']);
+        echo json_encode(['ok' => false, 'error' => 'email']);
         exit;
     }
 
-    if (filter_var($contact, FILTER_VALIDATE_EMAIL)) {
-        $reply = $contact;
-    }
-
-    $fsPayload['_subject']    = 'Quote request — PAPS Logistics';
-    $fsPayload['pickup_zip']  = $pickup;
-    $fsPayload['dropoff_zip'] = $dropoff;
-    $fsPayload['commodity']   = $commodity;
-    $fsPayload['weight_lbs']  = $weight;
-    $fsPayload['pickup_date'] = $date;
-    $fsPayload['contact']     = $contact;
-    $fsPayload['notes']       = $notes;
-
-} elseif ($kind === 'driver') {
-    $name       = clean($data['name']       ?? '', 120);
-    $phone      = clean($data['phone']      ?? '', 40);
-    $email      = clean($data['email']      ?? '', 160);
-    $experience = clean($data['experience'] ?? '', 40);
-
-    if ($name === '' || $phone === '' || $email === '' || $experience === ''
-        || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $phoneDigits = preg_replace('/\D+/', '', $required['phone']) ?? '';
+    if (strlen($phoneDigits) < 10) {
         http_response_code(422);
-        echo json_encode(['ok' => false, 'error' => 'missing']);
+        echo json_encode(['ok' => false, 'error' => 'phone']);
         exit;
     }
 
-    $reply = $email;
+    $start = DateTime::createFromFormat('Y-m-d', $required['start_date']);
+    $end = DateTime::createFromFormat('Y-m-d', $required['end_date']);
+    if (!$start || $start->format('Y-m-d') !== $required['start_date'] || !$end || $end->format('Y-m-d') !== $required['end_date']) {
+        http_response_code(422);
+        echo json_encode(['ok' => false, 'error' => 'date']);
+        exit;
+    }
 
-    $fsPayload['_subject']   = 'Driver application — PAPS Logistics';
-    $fsPayload['name']       = $name;
-    $fsPayload['phone']      = $phone;
-    $fsPayload['email']      = $email;
-    $fsPayload['experience'] = $experience;
+    if ($required['end_date'] < $required['start_date']) {
+        http_response_code(422);
+        echo json_encode(['ok' => false, 'error' => 'date_order']);
+        exit;
+    }
 
-} else {
+    $reply = $required['email'];
+    $fsPayload['_subject'] = 'Rental inquiry — Paps Texas Logistics LLC';
+    $fsPayload['_replyto'] = $reply;
+
+    foreach ($required as $key => $value) {
+        $fsPayload[$key] = $value;
+    }
+    foreach (['company_name' => 160, 'notes' => 2000] as $key => $max) {
+        $value = clean($data[$key] ?? '', $max);
+        if ($value !== '') {
+            $fsPayload[$key] = $value;
+        }
+    }
+} elseif ($kind !== 'quote') {
     http_response_code(422);
     echo json_encode(['ok' => false, 'error' => 'unknown_form']);
     exit;
-}
+} else {
+    $required = require_fields($data, [
+        'company_name' => 160,
+        'contact_name' => 120,
+        'email' => 160,
+        'phone' => 40,
+        'pickup_address' => 240,
+        'pickup_zip' => 16,
+        'delivery_address' => 240,
+        'delivery_zip' => 16,
+        'pickup_date' => 32,
+        'delivery_date' => 32,
+        'service_type' => 80,
+        'weight_lbs' => 24,
+        'pieces' => 16,
+        'length_in' => 16,
+        'width_in' => 16,
+        'height_in' => 16,
+        'freight_description' => 2000,
+    ]);
 
-if ($reply !== '') {
+    if (!filter_var($required['email'], FILTER_VALIDATE_EMAIL)) {
+        http_response_code(422);
+        echo json_encode(['ok' => false, 'error' => 'email']);
+        exit;
+    }
+
+    if (!preg_match('/^\d{5}$/', $required['pickup_zip']) || !preg_match('/^\d{5}$/', $required['delivery_zip'])) {
+        http_response_code(422);
+        echo json_encode(['ok' => false, 'error' => 'zip']);
+        exit;
+    }
+
+    $phoneDigits = preg_replace('/\D+/', '', $required['phone']) ?? '';
+    if (strlen($phoneDigits) < 10) {
+        http_response_code(422);
+        echo json_encode(['ok' => false, 'error' => 'phone']);
+        exit;
+    }
+
+    foreach (['weight_lbs', 'pieces', 'length_in', 'width_in', 'height_in'] as $numeric) {
+        if (!is_numeric($required[$numeric]) || (float) $required[$numeric] <= 0) {
+            http_response_code(422);
+            echo json_encode(['ok' => false, 'error' => 'numeric', 'field' => $numeric]);
+            exit;
+        }
+    }
+
+    $optional = [
+        'pallets' => 16,
+        'loading_requirements' => 500,
+        'unloading_requirements' => 500,
+        'forklift' => 40,
+        'delivery_deadline' => 80,
+        'notes' => 2000,
+    ];
+
+    $reply = $required['email'];
+    $fsPayload['_subject'] = 'Freight quote — Paps Texas Logistics LLC';
     $fsPayload['_replyto'] = $reply;
+
+    foreach ($required as $key => $value) {
+        $fsPayload[$key] = $value;
+    }
+    foreach ($optional as $key => $max) {
+        $value = clean($data[$key] ?? '', $max);
+        if ($value !== '') {
+            $fsPayload[$key] = $value;
+        }
+    }
 }
 
-// Rate-limit por IP
 $ip     = $_SERVER['REMOTE_ADDR'] ?? '0';
 $bucket = sys_get_temp_dir() . '/paps-form-' . hash('sha256', $ip);
 if (is_file($bucket) && (time() - (int) filemtime($bucket)) < 20) {
@@ -156,11 +242,13 @@ if (is_file($bucket) && (time() - (int) filemtime($bucket)) < 20) {
     exit;
 }
 
-// Origin para que FormSubmit acepte la petición
-$host   = $_SERVER['HTTP_HOST'] ?? 'papstexaslogistics.com';
-$host   = preg_replace('/[^a-zA-Z0-9.\-:]/', '', $host) ?: 'papstexaslogistics.com';
-$scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'https';
-$origin = $scheme . '://' . $host;
+$host   = $_SERVER['HTTP_HOST'] ?? 'www.papstexaslogistics.com';
+$host   = preg_replace('/[^a-zA-Z0-9.\-:]/', '', $host) ?: 'www.papstexaslogistics.com';
+$origin = 'https://www.papstexaslogistics.com';
+if (!str_starts_with($host, '127.0.0.1') && !str_starts_with($host, 'localhost')) {
+    $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'https';
+    $origin = $scheme . '://' . $host;
+}
 
 $fs = send_via_formsubmit($to, $fsPayload, $origin);
 if (is_array($fs) && ($fs['success'] === true || $fs['success'] === 'true')) {
@@ -169,9 +257,29 @@ if (is_array($fs) && ($fs['success'] === true || $fs['success'] === 'true')) {
     exit;
 }
 
+$lines = [];
+foreach ($fsPayload as $key => $value) {
+    if (str_starts_with((string) $key, '_')) {
+        continue;
+    }
+    $lines[] = $key . ': ' . $value;
+}
+$subject = $fsPayload['_subject'] ?? 'Freight quote — Paps Texas Logistics LLC';
+$headers = [
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=UTF-8',
+    'From: Paps Texas Logistics <noreply@papstexaslogistics.com>',
+    'Reply-To: ' . $reply,
+];
+if (@mail($to, $subject, implode("\n", $lines), implode("\r\n", $headers))) {
+    @touch($bucket);
+    echo json_encode(['ok' => true, 'via' => 'mail']);
+    exit;
+}
+
 http_response_code(500);
 echo json_encode([
     'ok'    => false,
     'error' => 'send_failed',
-    'hint'  => 'FormSubmit rejected the request. Confirm activation email sent to ' . $to,
+    'hint'  => 'Request delivery failed. Email ' . $to . ' or call (210) 749-7995.',
 ]);

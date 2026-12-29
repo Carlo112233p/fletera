@@ -1,1337 +1,528 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>document.documentElement.classList.add('js')</script>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>PAPS Logistics · 20 ft Box Truck Freight · Texas</title>
-  <meta name="description" content="On-demand 20 ft box truck capacity for shippers and brokers throughout Texas. Lift gate, $1M insured, real-time GPS tracking, 24/7 dispatch. Request a quote — 30-min response."/>
+  <title>Paps Texas Logistics | Expedited Cargo Van Services in San Antonio, TX</title>
+  <meta name="description" content="Paps Texas Logistics LLC provides expedited cargo van transportation, dedicated routes and commercial freight delivery throughout San Antonio and Texas."/>
+  <meta name="keywords" content="Cargo Van Delivery San Antonio, Expedited Freight Texas, Dedicated Cargo Van Transportation, Commercial Freight Delivery, San Antonio Logistics, Automotive Parts Delivery Texas, B2B Transportation Services, Texas Expedited Logistics"/>
+  <link rel="canonical" href="https://www.papstexaslogistics.com/"/>
+  <meta property="og:title" content="Paps Texas Logistics | Expedited Cargo Van Services in San Antonio, TX"/>
+  <meta property="og:description" content="Paps Texas Logistics LLC provides expedited cargo van transportation, dedicated routes and commercial freight delivery throughout San Antonio and Texas."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://www.papstexaslogistics.com/"/>
+  <meta property="og:image" content="https://www.papstexaslogistics.com/assets/img/van-white.webp"/>
+  <meta name="twitter:card" content="summary_large_image"/>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23FFD60A'/><text x='50' y='68' font-size='52' text-anchor='middle' font-family='Arial' font-weight='900' fill='%231c1c1e'>P</text></svg>"/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Paps Texas Logistics LLC",
+    "url": "https://www.papstexaslogistics.com/",
+    "telephone": "+1-210-749-7995",
+    "email": "admin@papstexaslogistics.com",
+    "image": "https://www.papstexaslogistics.com/assets/img/van-white.webp",
+    "description": "Owner-operated expedited cargo van transportation, dedicated routes and commercial freight delivery based in San Antonio, Texas.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "San Antonio",
+      "addressRegion": "TX",
+      "addressCountry": "US"
+    },
+    "areaServed": ["San Antonio", "Austin", "Laredo", "Houston", "Dallas-Fort Worth", "Corpus Christi", "McAllen", "Rio Grande Valley", "Texas"],
+    "slogan": "PAPS on time."
+  }
+  </script>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     :root{
-      --teal:#172B36;
-      --teal-light:#114C5A;
-      --green:#114C5A;
-      --bg:#f2f2f7;
-      --surface:rgba(255,255,255,0.78);
-      --surface-dark:rgba(23,43,54,0.94);
-      --border:rgba(255,255,255,0.55);
-      --border-dark:rgba(255,255,255,0.12);
-      --accent:#FFD60A;
-      --accent2:#FF9F0A;
-      --text:#1c1c1e;
-      --text2:#3a3a3c;
-      --text3:#8e8e93;
-      --text-inv:rgba(255,255,255,0.92);
-      --text-inv2:rgba(255,255,255,0.45);
-      --radius:22px;
-      --blur:blur(28px) saturate(180%);
+      --teal:#172B36;--teal-light:#114C5A;--green:#114C5A;--bg:#f2f2f7;
+      --surface:rgba(255,255,255,0.78);--surface-dark:rgba(23,43,54,0.94);
+      --border:rgba(255,255,255,0.55);--border-dark:rgba(255,255,255,0.12);
+      --accent:#FFD60A;--accent2:#FF9F0A;--text:#1c1c1e;--text2:#3a3a3c;--text3:#6e6e73;
+      --radius:22px;--blur:blur(28px) saturate(180%);
     }
     html{scroll-behavior:smooth;font-size:16px}
-    body{
-      font-family:'Inter',system-ui,sans-serif;
-      background:var(--bg);
-      color:var(--text);
-      -webkit-font-smoothing:antialiased;
-      overflow-x:hidden;
-    }
+    body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
     a{text-decoration:none;color:inherit}
-    [id]{scroll-margin-top:72px}
+    img{max-width:100%;display:block}
+    [id]{scroll-margin-top:88px}
+    .skip{position:absolute;left:-999px;top:0;background:#fff;padding:.6rem 1rem;z-index:300}
+    .skip:focus{left:1rem;top:1rem}
+    :focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
 
-    /* ─── BACKGROUND LAYERS ─── */
     .orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-    .orb{
-      position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;
-      will-change:transform;
-    }
+    .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;will-change:transform}
     .orb1{width:600px;height:600px;background:radial-gradient(#FFD60A,#FF9F0A);top:-200px;right:-100px;opacity:.07;animation:drift1 38s ease-in-out infinite}
     .orb2{width:500px;height:500px;background:radial-gradient(#c7c7d1,#aeaebb);bottom:-150px;left:-150px;opacity:.22;animation:drift2 46s ease-in-out infinite}
     .orb3{width:300px;height:300px;background:radial-gradient(#FFD60A,transparent);top:40%;left:50%;opacity:.05;animation:drift3 32s ease-in-out infinite}
-    @keyframes drift1{
-      0%,100%{transform:translate(0,0)}
-      33%{transform:translate(-60px,50px)}
-      66%{transform:translate(30px,-30px)}
-    }
-    @keyframes drift2{
-      0%,100%{transform:translate(0,0)}
-      33%{transform:translate(70px,-40px)}
-      66%{transform:translate(-30px,30px)}
-    }
-    @keyframes drift3{
-      0%,100%{transform:translate(0,0) scale(1)}
-      50%{transform:translate(-50px,60px) scale(1.15)}
-    }
-
-    /* technical grid — faded with radial mask */
-    .bg-grid{
-      position:fixed;inset:0;pointer-events:none;z-index:0;
-      background-image:
-        linear-gradient(rgba(28,28,30,.05) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(28,28,30,.05) 1px,transparent 1px);
-      background-size:56px 56px;
-      -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,black 0%,transparent 75%);
-      mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,black 0%,transparent 75%);
-    }
-
-    @keyframes routeDash{to{stroke-dashoffset:-960}}
-
-    /* texas silhouette with traveling route */
-    .bg-texas{
-      position:fixed;top:50%;right:0;transform:translateY(-50%);
-      width:min(72vw,960px);pointer-events:none;z-index:0;
-      opacity:.55;overflow:visible;
-    }
+    @keyframes drift1{0%,100%{transform:translate(0,0)}33%{transform:translate(-60px,50px)}66%{transform:translate(30px,-30px)}}
+    @keyframes drift2{0%,100%{transform:translate(0,0)}33%{transform:translate(70px,-40px)}66%{transform:translate(-30px,30px)}}
+    @keyframes drift3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-50px,60px) scale(1.15)}}
+    .bg-grid{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(28,28,30,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(28,28,30,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,black 0%,transparent 75%);mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,black 0%,transparent 75%)}
+    .bg-texas{position:fixed;top:50%;right:0;transform:translateY(-50%);width:min(72vw,960px);pointer-events:none;z-index:0;opacity:.55;overflow:visible}
     .bg-texas .tx-outline{fill:none;stroke:rgba(28,28,30,.09);stroke-width:5;stroke-linejoin:round}
     .bg-texas .tx-fill{fill:rgba(28,28,30,.018)}
-    .bg-texas .tx-trip{
-      fill:none;stroke:rgba(255,159,10,.35);stroke-width:2.5;stroke-linecap:round;
-      stroke-dasharray:2600;
-      animation:tripDraw 26s linear infinite;
-    }
-    @keyframes tripDraw{
-      0%{stroke-dashoffset:2600}
-      55%{stroke-dashoffset:0}
-      75%{stroke-dashoffset:0;opacity:1}
-      85%{opacity:0}
-      100%{stroke-dashoffset:2600;opacity:0}
-    }
+    .bg-texas .tx-trip{fill:none;stroke:rgba(255,159,10,.35);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:2600;animation:tripDraw 26s linear infinite}
+    @keyframes tripDraw{0%{stroke-dashoffset:2600}55%{stroke-dashoffset:0}75%{stroke-dashoffset:0;opacity:1}85%{opacity:0}100%{stroke-dashoffset:2600;opacity:0}}
     .bg-texas .tx-truckdot{fill:#FF9F0A;filter:drop-shadow(0 0 6px rgba(255,159,10,.8))}
     .bg-texas .tx-stopdot{fill:rgba(28,28,30,.15)}
-
-    /* film grain */
-    .bg-noise{
-      position:fixed;inset:0;pointer-events:none;z-index:200;
-      opacity:.04;
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-size:180px 180px;
-    }
-
-    /* light/dark rhythm bands */
+    .bg-noise{position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px 180px}
     .band-light{background:linear-gradient(180deg,transparent,rgba(255,255,255,.55) 18%,rgba(255,255,255,.55) 82%,transparent)}
-    @media (prefers-reduced-motion:reduce){
-      .orb,.bg-texas .tx-trip{animation:none}
-    }
+    @media (prefers-reduced-motion:reduce){.orb,.bg-texas .tx-trip,.fade{animation:none;transition:none;opacity:1;transform:none}}
 
-    /* ─── NAV ─── */
-    nav{
-      position:fixed;top:0;left:0;right:0;z-index:100;
-      padding:0 1.5rem;
-    }
-    .nav-inner{
-      max-width:1080px;margin:1rem auto 0;
-      background:var(--surface);
-      backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-      border:1px solid var(--border);
-      border-radius:22px;
-      height:68px;
-      display:flex;align-items:center;justify-content:space-between;
-      padding:0 1.75rem;
-      box-shadow:0 8px 32px rgba(0,0,0,.08),0 1px 0 rgba(255,255,255,.9) inset;
-    }
-    .brand{display:flex;align-items:center;gap:11px}
-    .brand-icon{
-      width:38px;height:38px;
-      background:linear-gradient(135deg,var(--accent),var(--accent2));
-      border-radius:12px;display:flex;align-items:center;justify-content:center;
-      font-size:1rem;
-      box-shadow:0 2px 8px rgba(255,214,10,.35);
-    }
-    .brand-name{font-size:1.1rem;font-weight:800;letter-spacing:-.3px}
-    .brand-numbers{display:flex;flex-direction:column;gap:1px;padding-left:11px;border-left:1px solid var(--border)}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 1.5rem}
+    .nav-inner{max-width:1180px;margin:1rem auto 0;background:var(--surface);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--border);border-radius:22px;min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 1.25rem;box-shadow:0 8px 32px rgba(0,0,0,.08),0 1px 0 rgba(255,255,255,.9) inset}
+    .brand{display:flex;align-items:center;gap:11px;min-width:0}
+    .brand-name{font-size:1.02rem;font-weight:800;letter-spacing:-.3px}
+    .brand-numbers{display:flex;flex-direction:column;gap:1px;padding-left:11px;border-left:1px solid rgba(0,0,0,.08)}
     .brand-numbers span{font-size:.62rem;font-weight:600;color:var(--text3);letter-spacing:.4px;line-height:1.3;white-space:nowrap}
-    .nav-links{display:flex;gap:.25rem;position:relative;align-items:center}
-    .nav-links a{font-size:.85rem;color:var(--text3);font-weight:500;transition:color .15s;padding:.55rem 1.25rem;border-radius:100px;position:relative;z-index:1;white-space:nowrap}
-    .nav-links a:hover{color:var(--text)}
-    .nav-links a.active{color:var(--text);font-weight:700}
-    .nav-pill{
-      position:absolute;
-      top:50%;transform:translateY(-50%);
-      height:38px;border-radius:100px;
-      background:rgba(255,255,255,.9);
-      border:1px solid rgba(0,0,0,.07);
-      pointer-events:none;
-      transition:left .18s cubic-bezier(.25,0,.2,1),width .18s cubic-bezier(.25,0,.2,1),opacity .15s;
-      box-shadow:0 2px 12px rgba(0,0,0,.1),0 1px 0 rgba(255,255,255,1) inset;
-      backdrop-filter:blur(8px);
-    }
-    .nav-cta{
-      background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1a1a;
-      font-size:.83rem;font-weight:800;
-      padding:.6rem 1.4rem;border-radius:100px;
-      border:none;
-      transition:all .15s;
-      box-shadow:0 4px 16px rgba(255,214,10,.35);
-    }
-    .nav-cta:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 6px 22px rgba(255,214,10,.45)}
-    @media(max-width:620px){.nav-links{display:none}}
+    .nav-links{display:flex;gap:.15rem;position:relative;align-items:center}
+    .nav-links a{font-size:.8rem;color:var(--text3);font-weight:500;transition:color .15s;padding:.5rem .8rem;border-radius:100px;position:relative;z-index:1;white-space:nowrap}
+    .nav-links a:hover,.nav-links a.active{color:var(--text)}
+    .nav-links a.active{font-weight:700}
+    .nav-pill{position:absolute;top:50%;transform:translateY(-50%);height:36px;border-radius:100px;background:rgba(255,255,255,.9);border:1px solid rgba(0,0,0,.07);pointer-events:none;transition:left .18s cubic-bezier(.25,0,.2,1),width .18s cubic-bezier(.25,0,.2,1),opacity .15s;box-shadow:0 2px 12px rgba(0,0,0,.1)}
+    .nav-cta,.btn-hero,.submit-btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1a1a;font-weight:800;border:none;border-radius:100px;cursor:pointer;box-shadow:0 4px 16px rgba(255,214,10,.35)}
+    .nav-cta{font-size:.78rem;padding:.62rem 1.1rem;white-space:nowrap;flex-shrink:0}
+    .cta-short{display:none}
+    .nav-cta:hover,.btn-hero:hover,.submit-btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(255,214,10,.45)}
+    .nav-toggle{display:none;width:44px;height:44px;border:0;background:transparent;cursor:pointer}
+    .nav-toggle span{display:block;width:20px;height:2px;background:var(--text);margin:5px auto;border-radius:2px}
 
-    /* ─── LAYOUT ─── */
     .page{position:relative;z-index:1}
-    .container{max-width:1080px;margin:0 auto;padding:0 1.5rem}
-    section{padding:4rem 0}
+    .container{max-width:1180px;margin:0 auto;padding:0 1.5rem}
+    section{padding:4.5rem 0}
+    .sec-label{font-size:.62rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--text3);margin-bottom:.6rem}
+    .sec-title{font-size:clamp(2rem,3.5vw,2.7rem);font-weight:900;letter-spacing:-1.5px;line-height:1.08}
+    .sec-copy{font-size:.95rem;color:var(--text2);line-height:1.75;max-width:720px}
 
-    /* ─── HERO ─── */
-    .hero{
-      min-height:100vh;display:flex;align-items:center;
-      padding-top:5rem;
-    }
-    #coverage{padding-top:2rem}
-    .hero-content{
-      max-width:1080px;margin:0 auto;padding:0 1.5rem;
-      display:grid;grid-template-columns:1fr 420px;gap:4rem;align-items:center;
-      width:100%;
-    }
-    @media(max-width:820px){
-      .hero-content{grid-template-columns:1fr;gap:3rem}
-      .hero-card-wrap{display:none}
-    }
-    .hero-pill{
-      display:inline-flex;align-items:center;gap:7px;
-      background:var(--surface);
-      backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-      border:1px solid var(--border);
-      border-radius:100px;padding:.35rem .85rem;
-      font-size:.7rem;font-weight:600;color:var(--text2);
-      margin-bottom:1.75rem;
-      box-shadow:0 4px 16px rgba(0,0,0,.06);
-    }
-    .pill-dot{
-      width:7px;height:7px;border-radius:50%;
-      background:linear-gradient(135deg,#30d158,#34c759);
-      box-shadow:0 0 6px rgba(52,199,89,.6);
-    }
-    .hero-h{
-      font-size:clamp(3.2rem,6.5vw,5.2rem);
-      font-weight:900;letter-spacing:-2.5px;line-height:.95;
-      color:var(--text);margin-bottom:1.5rem;
-    }
-    .hero-h span{
-      color:var(--green);
-      background:none;
-      -webkit-text-fill-color:var(--green);
-    }
-    .hero-p{
-      font-size:1rem;color:var(--text3);line-height:1.75;
-      max-width:460px;margin-bottom:2.25rem;font-weight:400;
-    }
-    .hero-btns{display:flex;align-items:center;gap:.85rem;flex-wrap:wrap}
-    .btn-hero{
-      background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1a1a;
-      font-family:inherit;font-size:.88rem;font-weight:800;
-      padding:.85rem 1.85rem;border-radius:100px;border:none;cursor:pointer;
-      transition:all .2s;
-      box-shadow:0 6px 24px rgba(255,214,10,.35);
-    }
-    .btn-hero:hover{opacity:.9;transform:translateY(-2px);box-shadow:0 10px 32px rgba(255,214,10,.45)}
-    .btn-hero-ghost{
-      font-size:.85rem;color:var(--text2);font-weight:500;
-      padding:.85rem 1.5rem;border-radius:100px;
-      background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.5);
-      backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-      transition:all .2s;cursor:pointer;
-      box-shadow:0 2px 12px rgba(0,0,0,.06);
-    }
-    .btn-hero-ghost:hover{background:rgba(255,255,255,.75);transform:translateY(-1px)}
-    .hero-stats{
-      display:flex;gap:1.6rem;margin-top:3rem;
-      padding-top:2rem;border-top:1px solid rgba(0,0,0,.07);
-      flex-wrap:nowrap;
-    }
-    .hs{cursor:default}
-    .hs-val{font-size:1.6rem;font-weight:900;letter-spacing:-1px;line-height:1;color:var(--text)}
-    .hs-lbl{font-size:.62rem;color:var(--text3);text-transform:uppercase;letter-spacing:1.5px;margin-top:3px;font-weight:500}
+    .hero{min-height:100vh;display:flex;align-items:center;padding-top:6.5rem;padding-bottom:3rem}
+    .hero-content{max-width:1180px;margin:0 auto;padding:0 1.5rem;display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;width:100%}
+    .hero-pill{display:inline-flex;align-items:center;gap:7px;background:var(--surface);backdrop-filter:var(--blur);border:1px solid var(--border);border-radius:100px;padding:.35rem .85rem;font-size:.72rem;font-weight:600;color:var(--text2);margin-bottom:1.4rem;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+    .pill-dot{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#30d158,#34c759);box-shadow:0 0 6px rgba(52,199,89,.6)}
+    .hero-kicker{font-size:.78rem;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:var(--green);margin-bottom:.7rem}
+    .hero-h{font-size:clamp(3rem,6.4vw,5.1rem);font-weight:900;letter-spacing:-2.5px;line-height:.95;margin-bottom:1.2rem}
+    .hero-h span{color:var(--green)}
+    .hero-p{font-size:1.02rem;color:var(--text2);line-height:1.75;max-width:520px;margin-bottom:.7rem}
+    .hero-loc{font-size:.9rem;color:var(--text3);margin-bottom:1.8rem;font-weight:600}
+    .hero-btns{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+    .btn-hero,.btn-hero-ghost{font-family:inherit;font-size:.86rem;padding:.88rem 1.35rem;border-radius:100px}
+    .btn-hero-ghost{color:var(--text2);font-weight:600;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.6);backdrop-filter:var(--blur);cursor:pointer}
+    .hero-stats{display:flex;gap:1.4rem;margin-top:2.4rem;padding-top:1.6rem;border-top:1px solid rgba(0,0,0,.07);flex-wrap:wrap}
+    .hs-val{font-size:1.25rem;font-weight:900;letter-spacing:-.6px;line-height:1}
+    .hs-lbl{font-size:.62rem;color:var(--text3);text-transform:uppercase;letter-spacing:1.4px;margin-top:4px;font-weight:600}
+    .hero-photo{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(23,43,54,.22);background:#d9d9de}
+    .hero-photo img{width:100%;height:460px;object-fit:cover}
+    .hero-photo figcaption{position:absolute;left:1rem;bottom:1rem;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-radius:100px;padding:.45rem .9rem;font-size:.72rem;font-weight:700}
 
-    /* hero truck scene */
-    .truck-scene{
-      position:relative;
-      display:flex;align-items:center;justify-content:center;
-      padding:3rem 2.5rem;
-      overflow:visible;
-    }
-    .truck-ontime{fill:var(--green)}
-.truck-glow{
-      position:absolute;
-      width:420px;height:180px;
-      background:radial-gradient(ellipse,rgba(255,214,10,.14) 0%,transparent 70%);
-      bottom:8%;left:50%;transform:translateX(-50%);
-      pointer-events:none;
-      z-index:0;
-    }
-    .truck-svg{
-      width:100%;max-width:520px;
-      position:relative;z-index:1;
-      filter:drop-shadow(0 30px 50px rgba(0,0,0,.35)) drop-shadow(0 8px 16px rgba(0,0,0,.25));
-      animation:floatY 5s ease-in-out infinite;
-    }
-    @keyframes floatY{
-      0%,100%{transform:scaleX(-1) translateY(0)}
-      50%{transform:scaleX(-1) translateY(-10px)}
-    }
-    /* floating glass chips around truck */
-    .float-chips{position:absolute;inset:0;pointer-events:none;z-index:2}
-    .fchip{
-      position:absolute;
-      background:rgba(255,255,255,.85);
-      backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-      border:1px solid rgba(255,255,255,.7);
-      border-radius:100px;
-      padding:.6rem 1.3rem;
-      font-size:.85rem;font-weight:700;color:var(--text);
-      box-shadow:0 6px 20px rgba(0,0,0,.14),0 1px 0 rgba(255,255,255,.9) inset;
-      white-space:nowrap;
-      animation:floatChip 6s ease-in-out infinite;
-      z-index:10;
-    }
-    .fchip:nth-child(2){animation-delay:-2s}
-    .fchip:nth-child(3){animation-delay:-4s}
-    @keyframes floatChip{
-      0%,100%{transform:translateY(0)}
-      50%{transform:translateY(-6px)}
-    }
-    .fchip .cdot{
-      display:inline-block;width:6px;height:6px;border-radius:50%;
-      background:#34c759;margin-right:5px;
-      box-shadow:0 0 5px rgba(52,199,89,.7);
-    }
+    .intro-grid,.about-grid,.contact-grid,.equip-grid{display:grid;gap:1.2rem}
+    .intro-grid{grid-template-columns:1.1fr .9fr;align-items:start}
+    .glass-card,.svc-card,.cred-card,.market-card{background:var(--surface);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 8px 32px rgba(0,0,0,.07),0 1px 0 rgba(255,255,255,.9) inset}
+    .glass-card{padding:1.8rem}
+    .glass-card p+p{margin-top:1rem}
+    .glass-card p{font-size:.95rem;line-height:1.75;color:var(--text2)}
 
-    /* ─── GLASS CARDS SECTION ─── */
-    .cards-grid{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:1rem;
-    }
-    @media(max-width:640px){.cards-grid{grid-template-columns:1fr}}
-    .glass-card{
-      background:var(--surface);
-      backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-      border:1px solid var(--border);
-      border-radius:var(--radius);
-      padding:1.75rem;
-      box-shadow:0 8px 32px rgba(0,0,0,.07),0 1px 0 rgba(255,255,255,.9) inset;
-      transition:all .25s;
-    }
-    .glass-card:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.12)}
-    .gc-icon{
-      width:44px;height:44px;border-radius:14px;
-      display:flex;align-items:center;justify-content:center;
-      font-size:1.1rem;margin-bottom:1.1rem;
-    }
-    .gc-icon.yellow{background:linear-gradient(135deg,rgba(255,214,10,.25),rgba(255,159,10,.2));box-shadow:0 4px 12px rgba(255,214,10,.2)}
-    .gc-icon.blue{background:linear-gradient(135deg,rgba(23,43,54,.18),rgba(23,43,54,.28));box-shadow:0 4px 12px rgba(23,43,54,.18)}
-    .gc-icon.green{background:linear-gradient(135deg,rgba(48,209,88,.15),rgba(52,199,89,.1));box-shadow:0 4px 12px rgba(48,209,88,.15)}
-    .gc-title{font-size:.95rem;font-weight:700;margin-bottom:.35rem;letter-spacing:-.2px}
-    .gc-desc{font-size:.82rem;color:var(--text3);line-height:1.65}
+    .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.2rem}
+    .svc-card{overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+    .svc-card:hover{transform:translateY(-4px);box-shadow:0 18px 48px rgba(0,0,0,.1)}
+    .svc-card img{width:100%;height:168px;object-fit:cover}
+    .svc-body{padding:1.35rem 1.35rem 1.5rem;display:flex;flex-direction:column;flex:1}
+    .svc-num{font-size:.62rem;font-weight:800;letter-spacing:2px;color:var(--accent2);margin-bottom:.7rem}
+    .svc-title{font-size:1.02rem;font-weight:800;letter-spacing:-.3px;margin-bottom:.45rem}
+    .svc-desc{font-size:.84rem;color:var(--text2);line-height:1.65}
+    .svc-benefits{margin:.9rem 0 1.1rem;padding-left:1.1rem;color:var(--text2);font-size:.8rem;line-height:1.6}
+    .svc-card .btn-hero{margin-top:auto;align-self:flex-start;font-size:.75rem;padding:.62rem 1rem}
 
-    /* ─── HOW IT WORKS ─── */
-    .hiw-wrap{
-      background:var(--surface-dark);
-      backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-      border-radius:32px;
-      padding:2.5rem 2.5rem;
-      border:1px solid var(--border-dark);
-      box-shadow:0 30px 80px rgba(0,0,0,.25);
-    }
-    @media(max-width:600px){.hiw-wrap{padding:2.5rem 1.5rem;border-radius:22px}}
-    .hiw-head{text-align:center;margin-bottom:2rem}
-    .hiw-head h2{color:#fff;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;letter-spacing:-1px;margin-bottom:.5rem}
-    .hiw-head p{color:rgba(255,255,255,.4);font-size:.9rem}
-    .hiw-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
-    @media(max-width:560px){.hiw-steps{grid-template-columns:1fr}}
-    .hiw-step{
-      background:rgba(255,255,255,.05);
-      border:1px solid rgba(255,255,255,.08);
-      border-radius:18px;padding:1.75rem;
-      transition:all .2s;
-    }
-    .hiw-step:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15)}
-    .step-n{
-      width:36px;height:36px;border-radius:10px;
-      background:linear-gradient(135deg,var(--accent),var(--accent2));
-      display:flex;align-items:center;justify-content:center;
-      font-size:.8rem;font-weight:900;color:#1c1c1e;
-      margin-bottom:1rem;
-      box-shadow:0 4px 12px rgba(255,214,10,.3);
-    }
-    .step-t{font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.4rem}
-    .step-d{font-size:.8rem;color:rgba(255,255,255,.38);line-height:1.65}
-
-    /* ─── SERVICES ─── */
-    .svc-grid{
-      display:grid;grid-template-columns:1fr 1fr;
-      gap:1rem;margin-top:3rem;
-    }
-    @media(max-width:640px){.svc-grid{grid-template-columns:1fr}}
-    .svc-card{
-      background:var(--surface);
-      backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-      border:1px solid var(--border);
-      border-radius:22px;
-      padding:2rem;
-      transition:all .25s;cursor:default;
-      box-shadow:0 2px 16px rgba(0,0,0,.05),0 1px 0 rgba(255,255,255,.9) inset;
-      position:relative;overflow:hidden;
-    }
-    .svc-card::before{
-      content:'';position:absolute;
-      top:0;left:0;right:0;height:3px;
-      background:linear-gradient(90deg,var(--accent),var(--accent2));
-      opacity:0;transition:opacity .25s;
-      border-radius:22px 22px 0 0;
-    }
-    .svc-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,.1);border-color:rgba(255,255,255,.9)}
-    .svc-card:hover::before{opacity:1}
-    .svc-num{
-      font-size:.62rem;font-weight:800;letter-spacing:2px;
-      color:var(--accent2);margin-bottom:1.25rem;
-      font-variant-numeric:tabular-nums;
-    }
-    .svc-title{font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:.5rem;color:var(--text)}
-    .svc-desc{font-size:.83rem;color:var(--text3);line-height:1.7}
-    .svc-tag{
-      display:inline-block;margin-top:1.25rem;
-      font-size:.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;
-      color:var(--text3);padding:.3rem .75rem;
-      background:rgba(0,0,0,.05);border-radius:100px;
-    }
-
-    /* ─── FLEET ─── */
-    .fleet-wrap{
-      display:grid;grid-template-columns:1fr 1fr;gap:1rem;
-      align-items:stretch;
-    }
-    @media(max-width:720px){.fleet-wrap{grid-template-columns:1fr}}
-    .fleet-dark{
-      background:var(--surface-dark);
-      border:1px solid var(--border-dark);
-      border-radius:var(--radius);padding:2.5rem 2rem;
-      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.25rem;
-      backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-      box-shadow:0 20px 60px rgba(0,0,0,.25);
-      position:relative;overflow:hidden;
-    }
-    .fleet-dark::before{
-      content:'';position:absolute;
-      width:280px;height:280px;
-      background:radial-gradient(circle,rgba(255,214,10,.12),transparent 70%);
-      border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);
-    }
-    .fleet-dark svg{position:relative;z-index:1}
-    .fleet-cap{font-size:.6rem;color:rgba(255,255,255,.2);letter-spacing:2px;text-transform:uppercase;position:relative;z-index:1}
-    .fleet-specs{
-      background:var(--surface);
-      border:1px solid var(--border);
-      border-radius:var(--radius);padding:2.5rem;
-      backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-      box-shadow:0 8px 32px rgba(0,0,0,.07);
-    }
-    .fs-label{font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:1.25rem}
-    .fs-title{font-size:1.6rem;font-weight:900;letter-spacing:-1px;margin-bottom:.4rem}
-    .fs-sub{font-size:.83rem;color:var(--text3);line-height:1.7;margin-bottom:1.5rem}
-    .spec-list{list-style:none;display:flex;flex-direction:column}
-    .spec-li{
-      display:flex;align-items:center;gap:.85rem;
-      padding:.85rem 0;
-      border-bottom:1px solid rgba(0,0,0,.06);
-      font-size:.85rem;font-weight:500;color:var(--text2);
-    }
+    .equip-grid{grid-template-columns:1.05fr .95fr;align-items:start}
+    .gallery{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+    .gallery figure{border-radius:18px;overflow:hidden;background:#ddd;position:relative;height:168px}
+    .gallery img{width:100%;height:168px;object-fit:cover}
+    .gallery figcaption{position:absolute;left:.6rem;bottom:.6rem;background:rgba(255,255,255,.92);border-radius:100px;padding:.28rem .65rem;font-size:.65rem;font-weight:700}
+    .fleet-specs{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;box-shadow:0 8px 32px rgba(0,0,0,.07)}
+    .fs-label{font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:1rem}
+    .fs-title{font-size:1.45rem;font-weight:900;letter-spacing:-.8px;margin-bottom:.4rem}
+    .fs-sub{font-size:.86rem;color:var(--text2);line-height:1.7;margin-bottom:1.2rem}
+    .spec-list{list-style:none}
+    .spec-li{display:flex;justify-content:space-between;gap:1rem;padding:.72rem 0;border-bottom:1px solid rgba(0,0,0,.06);font-size:.84rem;color:var(--text2)}
     .spec-li:last-child{border:none}
-    .spec-check{
-      width:20px;height:20px;border-radius:50%;flex-shrink:0;
-      background:linear-gradient(135deg,var(--accent),var(--accent2));
-      display:flex;align-items:center;justify-content:center;
-      font-size:.5rem;color:#1c1c1e;font-weight:900;
-      box-shadow:0 2px 8px rgba(255,214,10,.35);
-    }
+    .spec-li b{color:var(--text);font-weight:700;text-align:right}
+    .note{font-size:.78rem;color:var(--text3);line-height:1.6;margin-top:1rem}
+    .feat-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+    .feat{background:rgba(23,43,54,.06);border-radius:100px;padding:.4rem .75rem;font-size:.74rem;font-weight:700;color:var(--teal)}
 
-    /* ─── QUOTE ─── */
-    .quote-outer{
-      background:var(--surface-dark);
-      backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-      border:1px solid var(--border-dark);
-      border-radius:32px;
-      padding:2.5rem 3rem;
-      box-shadow:0 30px 80px rgba(0,0,0,.22);
-      position:relative;overflow:hidden;
-    }
-    .quote-outer::before{
-      content:'';position:absolute;
-      width:500px;height:500px;
-      background:radial-gradient(circle,rgba(255,214,10,.07),transparent 65%);
-      border-radius:50%;top:-150px;right:-100px;pointer-events:none;
-    }
-    @media(max-width:700px){.quote-outer{padding:2.5rem 1.75rem;border-radius:22px}}
-    .quote-wrap{
-      display:grid;grid-template-columns:1fr 1.6fr;gap:4rem;align-items:start;
-      position:relative;z-index:1;
-    }
-    @media(max-width:720px){.quote-wrap{grid-template-columns:1fr;gap:2.5rem}}
-    .q-label{font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:.75rem}
-    .q-title{font-size:clamp(2rem,3.5vw,2.8rem);font-weight:900;letter-spacing:-2px;line-height:1;margin-bottom:1rem;color:#fff}
-    .q-desc{font-size:.87rem;color:rgba(255,255,255,.35);line-height:1.8;margin-bottom:2rem}
-    .q-contacts{display:flex;flex-direction:column;gap:.55rem}
-    .qc{
-      display:flex;align-items:center;gap:.85rem;
-      font-size:.85rem;font-weight:500;color:rgba(255,255,255,.65);
-    }
-    .qc-badge{
-      width:36px;height:36px;border-radius:11px;flex-shrink:0;
-      background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
-      display:flex;align-items:center;justify-content:center;
-      font-size:1rem;
-      box-shadow:0 2px 8px rgba(0,0,0,.2);
-    }
-    .q-promise{
-      margin-top:2rem;padding-top:1.5rem;
-      border-top:1px solid rgba(255,255,255,.07);
-      display:flex;flex-direction:column;gap:.5rem;
-    }
-    .q-promise-item{
-      display:flex;align-items:center;gap:.6rem;
-      font-size:.78rem;color:rgba(255,255,255,.3);font-weight:500;
-    }
-    .q-promise-item::before{
-      content:'✓';
-      width:18px;height:18px;border-radius:50%;
-      background:linear-gradient(135deg,var(--accent),var(--accent2));
-      display:flex;align-items:center;justify-content:center;
-      font-size:.5rem;font-weight:900;color:#1c1c1e;flex-shrink:0;
-    }
-    .form-glass{
-      background:rgba(255,255,255,.06);
-      backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-      border:1px solid rgba(255,255,255,.1);
-      border-radius:22px;
-      padding:2.25rem;
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
-    }
-    .form-glass input,.form-glass select,.form-glass textarea{
-      background:rgba(255,255,255,.07);
-      border-color:rgba(255,255,255,.1);
-      color:#fff;
-    }
-    .form-glass input::placeholder,.form-glass textarea::placeholder{color:rgba(255,255,255,.2)}
-    .form-glass input:focus,.form-glass select:focus,.form-glass textarea:focus{
-      border-color:rgba(255,214,10,.5);
-      background:rgba(255,255,255,.1);
-      box-shadow:0 0 0 3px rgba(255,214,10,.08);
-    }
-    .form-glass label{color:rgba(255,255,255,.25)}
-    .form-glass select option{background:#1c1c1e;color:#fff}
-    .form-h{font-size:1.1rem;font-weight:800;letter-spacing:-.3px;margin-bottom:1.5rem;color:#fff}
-    .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
-    @media(max-width:440px){.fgrid{grid-template-columns:1fr}}
-    .fgrid .span2{grid-column:1/-1}
-    .fg{display:flex;flex-direction:column;gap:4px}
-    label{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#aeaeb2}
-    input,select,textarea{
-      width:100%;
-      padding:.68rem .95rem;
-      border:1.5px solid rgba(0,0,0,.09);
-      border-radius:11px;
-      font-size:.85rem;font-family:inherit;
-      background:rgba(255,255,255,.8);
-      color:var(--text);
-      transition:all .15s;
-      -webkit-appearance:none;
-    }
-    input:focus,select:focus,textarea:focus{
-      outline:none;
-      border-color:rgba(0,0,0,.25);
-      background:#fff;
-      box-shadow:0 0 0 3px rgba(0,0,0,.05);
-    }
-    textarea{resize:vertical;min-height:80px}
-    .submit-btn{
-      width:100%;margin-top:.85rem;
-      background:linear-gradient(135deg,var(--accent),var(--accent2));
-      color:var(--text);
-      border:none;border-radius:100px;
-      padding:.92rem;
-      font-family:inherit;font-size:.9rem;font-weight:800;
-      cursor:pointer;transition:all .2s;
-      box-shadow:0 4px 20px rgba(255,214,10,.3);
-      display:flex;align-items:center;justify-content:center;gap:6px;
-    }
-    .submit-btn:hover{opacity:.92;transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,214,10,.35)}
-    .submit-btn:disabled,.d-submit:disabled{opacity:.6;cursor:not-allowed;transform:none}
-    .form-note{font-size:.65rem;color:var(--text3);text-align:center;margin-top:.6rem}
-    .form-status{font-size:.75rem;line-height:1.45;margin-top:.7rem;text-align:center;min-height:1.1em}
-    .form-status[hidden]{display:none}
-    .form-status.is-ok{color:#34c759}
-    .form-status.is-err{color:#ff453a}
-    .form-glass .form-status.is-ok{color:#30d158}
-    .form-glass .form-status.is-err{color:#ff6961}
-    .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+    .cred-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+    .cred-card{padding:1.4rem}
+    .cred-card h3{font-size:.95rem;margin-bottom:.35rem}
+    .cred-card p{font-size:.82rem;color:var(--text2);line-height:1.6}
 
-    /* ─── COVERAGE / TEXAS MAP ─── */
-    .cov-wrap{
-      background:var(--surface);
-      backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-      border:1px solid var(--border);
-      border-radius:32px;
-      padding:.75rem;
-      box-shadow:0 30px 80px rgba(0,0,0,.08);
-      position:relative;overflow:hidden;
-    }
+    .cov-wrap{background:var(--surface);border:1px solid var(--border);border-radius:32px;padding:.75rem;box-shadow:0 30px 80px rgba(0,0,0,.08);position:relative;overflow:hidden}
     #txmap{width:100%;height:560px;border-radius:24px;background:#eaeaef;z-index:1}
     #txmap .leaflet-tile-pane{filter:grayscale(1) brightness(1.05) contrast(.92)}
     #txmap .leaflet-control-attribution{font-size:9px;opacity:.6}
-    .map-badge{
-      position:absolute;top:1.6rem;left:1.6rem;z-index:500;
-      background:rgba(255,255,255,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-      border:1px solid rgba(255,255,255,.7);border-radius:100px;
-      padding:.5rem 1.1rem;font-size:.75rem;font-weight:700;color:var(--text);
-      box-shadow:0 4px 16px rgba(0,0,0,.1);
-      display:flex;align-items:center;gap:.5rem;pointer-events:none;
-    }
-    .map-badge .mb-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 8px rgba(255,159,10,.6)}
-    @media(max-width:820px){#txmap{height:420px}}
+    .map-badge{position:absolute;top:1.6rem;left:1.6rem;z-index:500;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.7);border-radius:100px;padding:.5rem 1.1rem;font-size:.75rem;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.1);display:flex;align-items:center;gap:.5rem;pointer-events:none}
+    .map-badge .mb-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+    .markets{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.2rem}
+    .market-card{padding:1.3rem}
+    .market-card h3{font-size:.95rem;margin-bottom:.5rem}
+    .market-card p{font-size:.84rem;color:var(--text2);line-height:1.65}
 
-    /* ─── CAREERS ─── */
-    .careers-wrap{
-      background:var(--surface-dark);
-      backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-      border:1px solid var(--border-dark);
-      border-radius:32px;
-      display:grid;grid-template-columns:1fr 1.1fr;gap:3rem;
-      padding:2.5rem 2.5rem;
-      box-shadow:0 30px 80px rgba(0,0,0,.25);
-      position:relative;overflow:hidden;
-    }
-    .careers-wrap::before{
-      content:'';position:absolute;
-      width:400px;height:400px;
-      background:radial-gradient(circle,rgba(255,214,10,.08),transparent 65%);
-      border-radius:50%;top:-100px;right:-100px;
-    }
-    @media(max-width:720px){.careers-wrap{grid-template-columns:1fr;padding:2.5rem 1.75rem;gap:2.5rem;border-radius:22px}}
-    .c-label{font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:.75rem}
-    .c-title{font-size:clamp(2rem,3.5vw,2.5rem);font-weight:900;letter-spacing:-1.5px;color:#fff;margin-bottom:.75rem;line-height:1.05}
-    .c-desc{font-size:.87rem;color:rgba(255,255,255,.35);line-height:1.75;margin-bottom:2rem}
-    .req-list{display:flex;flex-direction:column;gap:.5rem}
-    .req{
-      display:flex;align-items:center;gap:.85rem;
-      background:rgba(255,255,255,.04);
-      border:1px solid rgba(255,255,255,.07);
-      border-radius:12px;padding:.85rem 1rem;
-      font-size:.82rem;font-weight:500;color:rgba(255,255,255,.45);
-      transition:all .15s;
-    }
-    .req:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.7)}
-    .driver-form{
-      background:rgba(0,0,0,.03);
-      border:1px solid rgba(0,0,0,.08);
-      border-radius:20px;padding:2rem;
-      position:relative;z-index:1;
-    }
-    .df-title{font-size:1rem;font-weight:800;color:var(--text);margin-bottom:.25rem}
-    .df-sub{font-size:.78rem;color:var(--text3);margin-bottom:1.5rem;line-height:1.6}
-    .driver-form input,.driver-form select{
-      background:rgba(255,255,255,.8);
-      border-color:rgba(0,0,0,.09);
-      color:var(--text);
-    }
-    .driver-form input::placeholder{color:#b0b8c1}
-    .driver-form input:focus,.driver-form select:focus{
-      border-color:rgba(0,0,0,.25);
-      background:#fff;
-      box-shadow:0 0 0 3px rgba(0,0,0,.05);
-    }
-    .driver-form label{color:#aeaeb2}
-    .driver-form select option{background:#fff;color:var(--text)}
-    .d-submit{
-      width:100%;margin-top:.9rem;
-      background:rgba(28,28,30,.82);
-      color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:100px;
-      backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-      padding:.88rem;font-family:inherit;font-size:.875rem;font-weight:800;
-      cursor:pointer;transition:all .2s;
-      box-shadow:0 4px 16px rgba(0,0,0,.22),0 1px 0 rgba(255,255,255,.12) inset;
-    }
-    .d-submit:hover{background:rgba(28,28,30,.95);transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+    .about-grid{grid-template-columns:.9fr 1.1fr;align-items:center}
+    .about-photo{border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(23,43,54,.18)}
+    .about-photo img{width:100%;height:420px;object-fit:cover}
+    .about-copy p{font-size:.95rem;color:var(--text2);line-height:1.75;margin-top:1rem}
 
-    .careers-outer{margin-bottom:2.5rem}
-    .quote-outer .req-list{display:flex;flex-direction:column;gap:.5rem}
-    .quote-outer .req{
-      display:flex;align-items:center;gap:.85rem;
-      background:rgba(255,255,255,.04);
-      border:1px solid rgba(255,255,255,.07);
-      border-radius:12px;padding:.85rem 1rem;
-      font-size:.82rem;font-weight:500;color:rgba(255,255,255,.45);
-      transition:all .15s;
-    }
-    .quote-outer .req:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.7)}
-    .quote-outer .form-intro{
-      font-size:.78rem;color:rgba(255,255,255,.35);
-      margin:-.75rem 0 1.5rem;line-height:1.6;
-    }
-    .foot-divider{
-      border:none;border-top:1px solid rgba(0,0,0,.07);
-      margin:0 0 2.5rem;
-    }
+    .quote-outer{background:var(--surface-dark);border:1px solid var(--border-dark);border-radius:32px;padding:2.4rem;box-shadow:0 30px 80px rgba(0,0,0,.22);position:relative;overflow:hidden}
+    .quote-wrap{display:grid;grid-template-columns:.85fr 1.35fr;gap:2.4rem;align-items:start}
+    .q-label{font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:.75rem}
+    .q-title{font-size:clamp(2rem,3.5vw,2.7rem);font-weight:900;letter-spacing:-1.6px;line-height:1;margin-bottom:1rem;color:#fff}
+    .q-desc{font-size:.9rem;color:rgba(255,255,255,.62);line-height:1.75;margin-bottom:1.5rem}
+    .q-contacts{display:flex;flex-direction:column;gap:.55rem}
+    .qc{display:flex;align-items:center;gap:.85rem;font-size:.88rem;font-weight:500;color:rgba(255,255,255,.82)}
+    .qc a{color:inherit}
+    .form-glass{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:1.6rem}
+    .form-section{margin-bottom:1.2rem}
+    .form-section h3{color:#fff;font-size:.78rem;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:.7rem}
+    .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+    .fgrid .span2{grid-column:1/-1}
+    .fg{display:flex;flex-direction:column;gap:4px}
+    label{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:rgba(255,255,255,.78)}
+    input,select,textarea{width:100%;padding:.72rem .95rem;border:1.5px solid rgba(255,255,255,.18);border-radius:11px;font-size:.88rem;font-family:inherit;background:rgba(255,255,255,.1);color:#fff;color-scheme:dark}
+    input::placeholder,textarea::placeholder{color:rgba(255,255,255,.42)}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(255,214,10,.5);background:rgba(255,255,255,.12);box-shadow:0 0 0 3px rgba(255,214,10,.08)}
+    select option{background:#1c1c1e;color:#fff}
+    textarea{resize:vertical;min-height:88px}
+    .submit-btn{width:100%;margin-top:.4rem;padding:.95rem;font-family:inherit;font-size:.9rem}
+    .submit-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+    .form-status{font-size:.8rem;line-height:1.45;margin-top:.7rem;text-align:center;min-height:1.1em;color:#fff}
+    .form-status-top{margin:0 0 1rem;text-align:left}
+    .form-status[hidden]{display:none}
+    .form-status.is-ok{color:#30d158}
+    .form-status.is-err{color:#ff6961}
+    .form-note{font-size:.72rem;color:rgba(255,255,255,.4);text-align:center;margin-top:.6rem}
+    .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+    .field-error{border-color:#ff6961 !important}
 
-    /* ─── FOOTER ─── */
-    footer{
-      padding:3rem 1.5rem 2rem;
-      position:relative;z-index:1;
-    }
-    .foot-wrap{
-      max-width:1080px;margin:0 auto;
-      background:var(--surface);
-      backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
-      border:1px solid var(--border);
-      border-radius:24px;
-      padding:2.5rem;
-      box-shadow:0 8px 32px rgba(0,0,0,.07);
-    }
-    .foot-top{
-      display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2.5rem;
-      padding-bottom:2rem;border-bottom:1px solid rgba(0,0,0,.07);margin-bottom:1.75rem;
-    }
-    @media(max-width:600px){.foot-top{grid-template-columns:1fr}}
-    .f-brand{display:flex;align-items:center;gap:8px;margin-bottom:.65rem}
-    .f-icon{
-      width:28px;height:28px;border-radius:8px;
-      background:linear-gradient(135deg,var(--accent),var(--accent2));
-      display:flex;align-items:center;justify-content:center;font-size:.75rem;
-      box-shadow:0 2px 8px rgba(255,214,10,.3);
-    }
-    .f-name{font-size:.95rem;font-weight:900;letter-spacing:-.3px}
-    .f-about{font-size:.77rem;color:var(--text3);line-height:1.75;max-width:220px}
+    .contact-grid{grid-template-columns:1fr 1fr;gap:1.2rem}
+    .contact-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.3rem}
+    .contact-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+
+    footer{padding:2rem 1.5rem 2.4rem;position:relative;z-index:1}
+    .foot-wrap{max-width:1180px;margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:2.3rem;box-shadow:0 8px 32px rgba(0,0,0,.07)}
+    .foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;padding-bottom:1.6rem;border-bottom:1px solid rgba(0,0,0,.07);margin-bottom:1.3rem}
+    .f-name{font-size:1rem;font-weight:900}
+    .f-about{font-size:.8rem;color:var(--text3);line-height:1.7;margin-top:.55rem;max-width:280px}
     .foot-col h4{font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:.85rem}
     .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
-    .foot-col ul li a{font-size:.8rem;color:var(--text3);transition:color .12s}
+    .foot-col ul li a{font-size:.82rem;color:var(--text3)}
     .foot-col ul li a:hover{color:var(--text)}
-    .foot-bottom{
-      display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;
-      font-size:.67rem;color:var(--text3);
-    }
-    .f-badges{display:flex;gap:1rem;flex-wrap:wrap}
-    .f-badge{
-      background:rgba(0,0,0,.05);border-radius:100px;
-      padding:.25rem .7rem;font-size:.65rem;font-weight:600;color:var(--text3);
-    }
+    .foot-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;font-size:.7rem;color:var(--text3)}
+    .f-badges{display:flex;gap:.6rem;flex-wrap:wrap}
+    .f-badge{background:rgba(0,0,0,.05);border-radius:100px;padding:.25rem .7rem;font-size:.65rem;font-weight:600;color:var(--text3)}
     .f-badge b{color:var(--text2)}
+    .photo-credit{margin-top:.8rem;font-size:.65rem;color:var(--text3);line-height:1.5}
 
-    /* ─── SECTION HEADERS ─── */
-    .sec-label{font-size:.6rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--text3);margin-bottom:.6rem}
-    .sec-title{font-size:clamp(2rem,3.5vw,2.6rem);font-weight:900;letter-spacing:-1.5px;line-height:1.08}
+    .fade{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease}
+    html.js .fade{opacity:1;transform:translateY(10px)}
+    html.js .fade.in{opacity:1;transform:none}
 
-    /* ─── FADE ANIMATIONS ─── */
-    .fade{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
-    .fade.in{opacity:1;transform:none}
-
-    /* ─── MOBILE RESPONSIVE ─── */
-    /* ─── MOBILE ≤ 768px ─── */
-    @media(max-width:768px){
-
-      /* Nav */
+    @media(max-width:1080px){
+      .nav-links{display:none}
+      .nav-toggle{display:block}
+      .nav-inner.open .nav-links{display:flex;flex-direction:column;position:absolute;top:78px;left:1rem;right:1rem;background:#fff;border:1px solid var(--border);border-radius:18px;padding:.7rem;box-shadow:0 16px 40px rgba(0,0,0,.12)}
+      .nav-pill{display:none}
+      .svc-grid,.cred-grid{grid-template-columns:1fr 1fr}
+      .hero-content,.intro-grid,.equip-grid,.about-grid,.quote-wrap,.contact-grid,.markets{grid-template-columns:1fr}
+      .hero-photo img,.about-photo img{height:320px}
+    }
+    @media(max-width:720px){
       nav{padding:0 1rem}
-      .nav-inner{height:58px;padding:0 1.1rem;border-radius:16px;margin:.7rem auto 0}
-      .brand-name{font-size:.88rem;letter-spacing:-.1px}
+      .nav-inner{border-radius:16px;margin:.7rem auto 0}
       .brand-numbers{display:none}
-      .nav-cta{font-size:.75rem;padding:.45rem 1rem;border-radius:100px}
-
-      /* Layout */
-      .container{padding:0 1.1rem}
-      section{padding:2.5rem 0}
-
-      /* Hero */
-      .hero{min-height:auto;padding-top:5rem;padding-bottom:2rem}
-      .hero-content{
-        grid-template-columns:1fr;
-        padding:0 1.1rem;
-        gap:2rem;
-        text-align:center;
-        justify-items:center;
-      }
-      .hero-pill{align-self:center}
-      .hero-h{font-size:clamp(2.8rem,11vw,4rem);letter-spacing:-2px;margin-bottom:1rem}
-      .hero-p{font-size:.92rem;margin-bottom:1.75rem;max-width:100%}
-      .hero-btns{flex-direction:column;align-items:stretch;gap:.7rem}
-      .hero-btns{flex-direction:row;gap:1rem;justify-content:center}
-      .btn-hero{
-        font-size:.82rem;padding:.65rem 1.3rem;
-        box-shadow:0 4px 14px rgba(0,0,0,.18);
-      }
-      .btn-hero-ghost{
-        background:none;border:none;box-shadow:none;
-        font-size:.82rem;font-weight:600;padding:.65rem .25rem;
-        color:var(--text3);text-decoration:underline;text-underline-offset:3px;
-      }
-      .hero-stats{
-        gap:1.5rem;margin-top:2rem;padding-top:1.5rem;
-        justify-content:center;flex-wrap:wrap;
-      }
-      .hs-val{font-size:1.4rem}
-
-      /* Truck scene — centered, chips hidden on mobile */
-      .hero-card-wrap{
-        width:100%;display:flex;
-        justify-content:center;align-items:center;
-      }
-      .truck-scene{padding:1.5rem 2rem;width:100%}
-      .truck-svg{max-width:75%;margin:0 auto;display:block}
-      .float-chips{display:none}
-
-      /* Section headers */
-      .sec-title{font-size:1.9rem;letter-spacing:-1px}
-      .sec-label{font-size:.58rem}
-
-      /* Glass cards */
-      .cards-grid{grid-template-columns:1fr;gap:.75rem}
-      .glass-card{padding:1.5rem}
-      .gc-title{font-size:1rem}
-      .gc-desc{font-size:.85rem}
-
-      /* How it works */
-      .hiw-wrap{padding:2rem 1.5rem;border-radius:22px}
-      .hiw-head{margin-bottom:1.75rem}
-      .hiw-head h2{font-size:1.6rem}
-      .hiw-head p{font-size:.85rem}
-      .hiw-steps{grid-template-columns:1fr;gap:.75rem}
-      .hiw-step{padding:1.4rem}
-      .step-t{font-size:1rem}
-      .step-d{font-size:.83rem}
-
-      /* Services */
-      .svc-grid{grid-template-columns:1fr;gap:.75rem;margin-top:1.75rem}
-      .svc-card{padding:1.5rem}
-      .svc-title{font-size:1.1rem}
-      .svc-desc{font-size:.85rem}
-
-      /* Fleet */
-      .fleet-wrap{grid-template-columns:1fr;gap:.75rem}
-      .fleet-dark{padding:2rem 1.5rem}
-      .fleet-specs{padding:2rem 1.5rem}
-      .fs-title{font-size:1.5rem}
-      .fs-sub{font-size:.85rem}
-      .spec-li{padding:.75rem 0;font-size:.85rem}
-
-      /* Quote */
-      .quote-outer{padding:2rem 1.5rem;border-radius:22px}
-      .quote-wrap{grid-template-columns:1fr;gap:2rem}
-      .q-title{font-size:2rem;letter-spacing:-1.5px}
-      .q-desc{font-size:.88rem}
-      .q-contacts{gap:.6rem}
-      .qc{font-size:.88rem}
-      .form-glass{padding:1.5rem}
-      .form-h{font-size:1.05rem}
-      .fgrid{grid-template-columns:1fr;gap:.6rem}
-      .fgrid .span2{grid-column:1/-1}
-      input,select,textarea{padding:.8rem 1rem;font-size:.9rem}
-      .submit-btn{padding:1rem;font-size:.92rem}
-      .q-promise{margin-top:1.25rem;padding-top:1.25rem;gap:.5rem}
-      .q-promise-item{font-size:.82rem}
-
-      /* Careers / Footer */
-      .foot-wrap{padding:2rem 1.5rem;border-radius:22px}
-      .careers-outer{margin-bottom:2rem}
-      .quote-outer .req{font-size:.85rem;padding:.9rem 1rem}
-      .foot-divider{margin:0 0 2rem}
-      .foot-top{grid-template-columns:1fr;gap:1.5rem;padding-bottom:1.5rem;margin-bottom:1.25rem}
-      .f-about{max-width:100%}
-      .foot-bottom{flex-direction:column;align-items:flex-start;gap:.6rem}
-      .f-badges{gap:.5rem;flex-wrap:wrap}
-      .f-badge{font-size:.67rem}
-
-      /* Map */
-      #txmap{height:340px}
-    }
-
-    /* ─── SMALL PHONES ≤ 390px ─── */
-    @media(max-width:390px){
-      .hero-h{font-size:2.5rem}
-      .nav-inner{padding:0 .9rem}
-      .brand-name{font-size:.8rem}
-      .sec-title{font-size:1.7rem}
-      .q-title{font-size:1.75rem}
-      .c-title{font-size:1.5rem}
-    }
-
-    /* ─── TABLET 769–1024px ─── */
-    @media(min-width:769px) and (max-width:1024px){
-      .container{padding:0 1.5rem}
-      .hero-content{grid-template-columns:1fr 380px;gap:2.5rem}
-      .cards-grid{grid-template-columns:1fr 1fr}
-      .hiw-steps{grid-template-columns:1fr 1fr}
-      .svc-grid{grid-template-columns:1fr 1fr}
-      .fleet-wrap{grid-template-columns:1fr 1fr}
-      .quote-wrap{grid-template-columns:1fr 1.4fr}
-      .foot-top{grid-template-columns:1fr 1fr 1fr}
+      .brand{min-width:0;flex:1}
+      .brand-name{font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .nav-cta{font-size:.72rem;padding:.48rem .75rem}
+      .cta-full{display:none}
+      .cta-short{display:inline}
+      .nav-inner{gap:.45rem;padding:.55rem .7rem}
+      .nav-toggle{flex-shrink:0}
+      .container,.hero-content{padding:0 1.1rem}
+      section{padding:3rem 0}
+      .hero{min-height:auto;padding-top:6rem}
+      .hero-h{font-size:clamp(2.6rem,12vw,3.6rem)}
+      .hero-btns{flex-direction:column;align-items:stretch}
+      .svc-grid,.cred-grid,.gallery,.fgrid,.foot-top{grid-template-columns:1fr}
+      .quote-outer{padding:1.4rem;border-radius:22px}
+      #txmap{height:360px}
+      .foot-wrap{padding:1.5rem}
     }
   </style>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
-
-<div class="orbs">
-  <div class="orb orb1"></div>
-  <div class="orb orb2"></div>
-  <div class="orb orb3"></div>
-</div>
-
+<a class="skip" href="#home">Skip to content</a>
+<div class="orbs"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
 <div class="bg-grid"></div>
-
-<svg class="bg-texas" viewBox="-40 -20 880 720" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <clipPath id="txClip">
-      <path d="M222,6 L402,6 L402,122 C470,110 540,150 612,168 C660,178 712,180 759,183 L760,276 C768,315 774,352 780,390 L774,414 C740,436 712,448 684,462 C660,474 640,482 618,492 C600,506 584,522 570,540 C572,572 573,604 573,636 L558,642 C544,638 530,636 516,633 C496,626 476,619 456,612 C448,600 441,588 435,576 C434,566 433,556 432,546 C416,530 400,514 384,498 C377,482 370,466 363,450 L348,435 C332,427 316,418 300,410 L264,402 C248,420 232,438 216,456 L177,441 C162,434 147,427 132,420 C124,406 116,392 108,378 C82,356 56,334 30,312 L12,289 L8,283 L218,276 L222,6 Z"/>
-    </clipPath>
-  </defs>
+<svg class="bg-texas" viewBox="-40 -20 880 720" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><clipPath id="txClip"><path d="M222,6 L402,6 L402,122 C470,110 540,150 612,168 C660,178 712,180 759,183 L760,276 C768,315 774,352 780,390 L774,414 C740,436 712,448 684,462 C660,474 640,482 618,492 C600,506 584,522 570,540 C572,572 573,604 573,636 L558,642 C544,638 530,636 516,633 C496,626 476,619 456,612 C448,600 441,588 435,576 C434,566 433,556 432,546 C416,530 400,514 384,498 C377,482 370,466 363,450 L348,435 C332,427 316,418 300,410 L264,402 C248,420 232,438 216,456 L177,441 C162,434 147,427 132,420 C124,406 116,392 108,378 C82,356 56,334 30,312 L12,289 L8,283 L218,276 L222,6 Z"/></clipPath></defs>
   <path class="tx-fill" d="M222,6 L402,6 L402,122 C470,110 540,150 612,168 C660,178 712,180 759,183 L760,276 C768,315 774,352 780,390 L774,414 C740,436 712,448 684,462 C660,474 640,482 618,492 C600,506 584,522 570,540 C572,572 573,604 573,636 L558,642 C544,638 530,636 516,633 C496,626 476,619 456,612 C448,600 441,588 435,576 C434,566 433,556 432,546 C416,530 400,514 384,498 C377,482 370,466 363,450 L348,435 C332,427 316,418 300,410 L264,402 C248,420 232,438 216,456 L177,441 C162,434 147,427 132,420 C124,406 116,392 108,378 C82,356 56,334 30,312 L12,289 L8,283 L218,276 L222,6 Z"/>
   <path class="tx-outline" clip-path="url(#txClip)" d="M222,6 L402,6 L402,122 C470,110 540,150 612,168 C660,178 712,180 759,183 L760,276 C768,315 774,352 780,390 L774,414 C740,436 712,448 684,462 C660,474 640,482 618,492 C600,506 584,522 570,540 C572,572 573,604 573,636 L558,642 C544,638 530,636 516,633 C496,626 476,619 456,612 C448,600 441,588 435,576 C434,566 433,556 432,546 C416,530 400,514 384,498 C377,482 370,466 363,450 L348,435 C332,427 316,418 300,410 L264,402 C248,420 232,438 216,456 L177,441 C162,434 147,427 132,420 C124,406 116,392 108,378 C82,356 56,334 30,312 L12,289 L8,283 L218,276 L222,6 Z"/>
   <g clip-path="url(#txClip)">
     <path class="tx-trip" d="M55,340 C130,325 195,318 210,322 C310,308 440,258 555,225 C610,298 648,388 648,432 C638,468 558,502 445,502"/>
-    <circle class="tx-stopdot" cx="55"  cy="340" r="4"/>
-    <circle class="tx-stopdot" cx="555" cy="225" r="4"/>
-    <circle class="tx-stopdot" cx="648" cy="432" r="4"/>
-    <circle class="tx-stopdot" cx="445" cy="502" r="4"/>
-    <circle class="tx-truckdot" r="5">
-      <animateMotion dur="26s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.55;1" calcMode="linear"
-        path="M55,340 C130,325 195,318 210,322 C310,308 440,258 555,225 C610,298 648,388 648,432 C638,468 558,502 445,502"/>
-    </circle>
+    <circle class="tx-stopdot" cx="55" cy="340" r="4"/><circle class="tx-stopdot" cx="555" cy="225" r="4"/><circle class="tx-stopdot" cx="648" cy="432" r="4"/><circle class="tx-stopdot" cx="445" cy="502" r="4"/>
+    <circle class="tx-truckdot" r="5"><animateMotion dur="26s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.55;1" calcMode="linear" path="M55,340 C130,325 195,318 210,322 C310,308 440,258 555,225 C610,298 648,388 648,432 C638,468 558,502 445,502"/></circle>
   </g>
 </svg>
 <div class="bg-noise"></div>
 
-<!-- NAV -->
 <nav>
-  <div class="nav-inner">
-    <div class="brand">
+  <div class="nav-inner" id="navInner">
+    <a class="brand" href="#home">
       <div class="brand-name">Paps Texas Logistics LLC</div>
-      <div class="brand-numbers">
-        <span>MC 70352001</span>
-        <span>DOT 7079976</span>
-      </div>
-    </div>
+      <div class="brand-numbers"><span>MC 70352001</span><span>DOT 7079976</span></div>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span><span></span><span></span></button>
     <div class="nav-links" id="navLinks">
       <div class="nav-pill" id="navPill"></div>
-      <a href="#home" id="navHome">Home</a>
+      <a href="#home">Home</a>
       <a href="#services">Services</a>
-      <a href="#fleet">Fleet</a>
-      <a href="#quote">Quote</a>
-      <a href="#careers">Careers</a>
+      <a href="#equipment">Equipment</a>
+      <a href="#coverage">Service Areas</a>
+      <a href="#about">About Us</a>
+      <a href="renta.html">Renta</a>
+      <a href="#contact">Contact</a>
     </div>
-    <a href="#quote" class="nav-cta">Book a Load →</a>
+    <a href="#quote" class="nav-cta"><span class="cta-full">Request a Quote</span><span class="cta-short">Quote</span></a>
   </div>
 </nav>
 
 <div class="page">
-
-  <!-- HERO -->
   <section class="hero" id="home">
     <div class="hero-content">
       <div>
-        <div class="hero-pill"><span class="pill-dot"></span>Available Now · Texas</div>
-        <h1 class="hero-h">
-          PAPS<br/>
-          <span>on time.</span>
-        </h1>
-        <p class="hero-p">On-demand 20 ft box truck capacity for shippers and brokers throughout Texas. Insured, GPS-tracked, lift-gate equipped.</p>
+        <div class="hero-pill"><span class="pill-dot"></span>Owner-operated · San Antonio, Texas</div>
+        <div class="hero-kicker">Expedited Cargo Van Logistics</div>
+        <h1 class="hero-h">PAPS<br/><span>on time.</span></h1>
+        <p class="hero-p">Reliable, direct and time-sensitive transportation solutions for businesses throughout Texas.</p>
+        <p class="hero-loc">Based in San Antonio, Texas.</p>
         <div class="hero-btns">
-          <button class="btn-hero" onclick="document.getElementById('quote').scrollIntoView({behavior:'smooth'})">Request a Quote →</button>
-          <button class="btn-hero-ghost" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">See Services</button>
+          <a class="btn-hero" href="#quote">Request a Freight Quote</a>
+          <a class="btn-hero-ghost" href="#services">Explore Our Services</a>
+          <a class="btn-hero-ghost" href="#contact">Contact Us</a>
         </div>
         <div class="hero-stats">
-          <div class="hs"><div class="hs-val">20 ft</div><div class="hs-lbl">Box Truck</div></div>
-          <div class="hs"><div class="hs-val">$1M</div><div class="hs-lbl">Liability</div></div>
-          <div class="hs" style="text-align:center"><div class="hs-val">$100K</div><div class="hs-lbl" style="white-space:nowrap">Cargo&nbsp;Insurance</div></div>
-          <div class="hs"><div class="hs-val">24/7</div><div class="hs-lbl">Available</div></div>
-          <div class="hs"><div class="hs-val">Texas</div><div class="hs-lbl">All Markets</div></div>
+          <div class="hs"><div class="hs-val">Cargo Van</div><div class="hs-lbl">Enclosed freight</div></div>
+          <div class="hs"><div class="hs-val">$300K</div><div class="hs-lbl">Auto liability</div></div>
+          <div class="hs"><div class="hs-val">B2B</div><div class="hs-lbl">Commercial only</div></div>
+          <div class="hs"><div class="hs-val">Texas</div><div class="hs-lbl">Regional service</div></div>
         </div>
       </div>
-
-      <div class="hero-card-wrap">
-        <div class="truck-scene">
-          <div class="truck-glow"></div>
-
-          <!-- floating chips -->
-          <div class="float-chips">
-            <div class="fchip" style="top:-1rem;left:50%;transform:translateX(-50%);animation-delay:0s"><span class="cdot"></span>GPS Active</div>
-            <div class="fchip" style="top:18%;right:-1rem;animation-delay:-1.5s">$1M Insured</div>
-            <div class="fchip" style="bottom:20%;right:-1.5rem;animation-delay:-3s">DOT Certified</div>
-            <div class="fchip" style="bottom:20%;left:-1.5rem;animation-delay:-2s">Lift Gate ✓</div>
-            <div class="fchip" style="top:18%;left:-1rem;animation-delay:-4s">24/7 Available</div>
-          </div>
-
-          <svg class="truck-svg" viewBox="0 0 560 360" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- ground shadow ellipse -->
-            <ellipse cx="272" cy="346" rx="248" ry="14" fill="rgba(0,0,0,.22)"/>
-
-            <!-- ══ BOX BODY ══ -->
-            <!-- TOP FACE (3/4 view, going into depth) -->
-            <polygon points="15,98 390,98 432,62 57,62" fill="#383840"/>
-            <!-- top face highlight edge -->
-            <polygon points="15,98 390,98 390,94 15,94" fill="rgba(255,255,255,.06)"/>
-
-            <!-- LEFT BACK SLIVER -->
-            <polygon points="15,98 57,62 57,258 15,288" fill="#18181c"/>
-
-            <!-- MAIN SIDE FACE -->
-            <rect x="15" y="98" width="375" height="190" fill="#2d2d33"/>
-
-            <!-- WHITE STRIPE -->
-            <rect x="15" y="213" width="375" height="18" fill="rgba(255,255,255,.14)"/>
-            <rect x="15" y="213" width="375" height="3" fill="#fff" opacity=".85"/>
-            <rect x="15" y="228" width="375" height="3" fill="#fff" opacity=".5"/>
-
-            <!-- PAPS lettering — centered in box body -->
-            <text x="202" y="162" text-anchor="middle" fill="rgba(255,255,255,.92)" font-size="54" font-family="Inter,sans-serif" font-weight="900" letter-spacing="10" transform="translate(405,0) scale(-1,1)">PAPS</text>
-            <!-- on time — right-aligned with end of PAPS, above stripes -->
-            <text x="281" y="188" text-anchor="end" fill="rgba(255,255,255,.65)" font-size="17" font-family="Inter,sans-serif" font-weight="600" letter-spacing="4" transform="translate(405,0) scale(-1,1)">on time</text>
-
-            <!-- Rear door frame -->
-            <rect x="11" y="98" width="5" height="190" fill="#1a1a1e"/>
-            <!-- rear door handle bar -->
-            <rect x="9" y="172" width="8" height="44" rx="3" fill="#FFD60A" opacity=".9"/>
-            <rect x="9" y="172" width="8" height="6" rx="2" fill="rgba(255,255,255,.4)"/>
-
-            <!-- ══ CAB ══ -->
-            <!-- Cab side face -->
-            <rect x="390" y="134" width="126" height="154" fill="#222228"/>
-
-            <!-- Cab top face (3/4) -->
-            <polygon points="390,134 432,98 536,98 516,134" fill="#2e2e36"/>
-
-            <!-- Cab front face -->
-            <polygon points="516,134 536,98 536,280 516,288" fill="#16161a"/>
-
-            <!-- Cab roof arch (rounded top) -->
-            <path d="M390,134 Q390,110 410,104 L500,104 Q524,104 516,134 Z" fill="#28282e"/>
-
-            <!-- Windshield (side) -->
-            <rect x="394" y="142" width="122" height="62" rx="4" fill="rgba(20,60,100,.88)"/>
-            <rect x="394" y="142" width="122" height="62" rx="4" fill="url(#wSide)"/>
-            <!-- windshield glare streak -->
-            <rect x="398" y="146" width="52" height="9" rx="4" fill="rgba(255,255,255,.07)"/>
-
-            <!-- Windshield (front face) -->
-            <polygon points="518,148 534,118 534,202 518,210" fill="rgba(20,60,100,.9)"/>
-            <polygon points="518,148 534,118 534,202 518,210" fill="url(#wFront)"/>
-
-            <!-- Cab side window (small) -->
-            <rect x="390" y="145" width="16" height="42" rx="3" fill="rgba(20,60,100,.8)"/>
-
-            <!-- door divider line -->
-            <line x1="390" y1="118" x2="516" y2="118" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
-            <line x1="390" y1="210" x2="516" y2="210" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
-
-            <!-- door handle -->
-            <rect x="402" y="226" width="22" height="5" rx="2.5" fill="rgba(255,255,255,.18)"/>
-
-            <!-- Headlight (front face) -->
-            <rect x="519" y="220" width="14" height="28" rx="3" fill="#FFD60A" opacity=".9"/>
-            <rect x="519" y="220" width="14" height="28" rx="3" fill="url(#hLight)"/>
-            <!-- headlight lens lines -->
-            <line x1="523" y1="222" x2="523" y2="246" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
-            <line x1="527" y1="222" x2="527" y2="246" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
-
-            <!-- Fog light -->
-            <rect x="519" y="254" width="14" height="10" rx="2" fill="rgba(255,200,80,.6)"/>
-
-            <!-- Front grill (front face) -->
-            <rect x="517" y="268" width="16" height="14" rx="2" fill="#111"/>
-            <line x1="521" y1="269" x2="521" y2="281" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
-            <line x1="525" y1="269" x2="525" y2="281" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
-            <line x1="529" y1="269" x2="529" y2="281" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
-
-            <!-- Front bumper -->
-            <polygon points="516,288 536,276 536,298 516,298" fill="#2a2a30"/>
-
-            <!-- Marker lights -->
-            <rect x="392" y="132" width="12" height="5" rx="2" fill="#FF9F0A" opacity=".9"/>
-            <rect x="392" y="132" width="12" height="5" rx="2" fill="rgba(255,160,40,.3)"/>
-
-            <!-- Exhaust stack -->
-            <rect x="520" y="24" width="10" height="76" rx="4" fill="#3a3a3e"/>
-            <rect x="519" y="22" width="12" height="6" rx="3" fill="#4a4a50"/>
-            <!-- smoke -->
-            <circle cx="525" cy="14" r="8" fill="rgba(180,180,180,.05)"/>
-            <circle cx="530" cy="5" r="6" fill="rgba(180,180,180,.03)"/>
-
-            <!-- Side mirror -->
-            <rect x="386" y="154" width="9" height="18" rx="2" fill="#2e2e34"/>
-            <rect x="378" y="156" width="10" height="14" rx="2" fill="#222228" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
-
-            <!-- ══ CHASSIS / UNDERCARRIAGE ══ -->
-            <rect x="15" y="284" width="521" height="14" rx="4" fill="#131316"/>
-
-            <!-- ══ WHEELS ══ -->
-            <!-- Rear dual wheels -->
-            <circle cx="80" cy="298" r="28" fill="#0d0d10" stroke="rgba(255,255,255,.08)" stroke-width="1.5"/>
-            <circle cx="80" cy="298" r="17" fill="#1c1c22"/>
-            <circle cx="80" cy="298" r="7" fill="#FFD60A"/>
-            <circle cx="80" cy="281" r="3" fill="rgba(255,255,255,.18)"/>
-            <circle cx="80" cy="315" r="3" fill="rgba(255,255,255,.18)"/>
-            <circle cx="63" cy="298" r="3" fill="rgba(255,255,255,.18)"/>
-            <circle cx="97" cy="298" r="3" fill="rgba(255,255,255,.18)"/>
-
-            <circle cx="114" cy="298" r="28" fill="#0d0d10" stroke="rgba(255,255,255,.08)" stroke-width="1.5"/>
-            <circle cx="114" cy="298" r="17" fill="#1c1c22"/>
-            <circle cx="114" cy="298" r="7" fill="#FFD60A"/>
-
-            <!-- Mid wheel -->
-            <circle cx="252" cy="298" r="28" fill="#0d0d10" stroke="rgba(255,255,255,.06)" stroke-width="1.5"/>
-            <circle cx="252" cy="298" r="17" fill="#1c1c22"/>
-            <circle cx="252" cy="298" r="7" fill="#FFD60A"/>
-
-            <!-- Front wheel -->
-            <circle cx="462" cy="298" r="28" fill="#0d0d10" stroke="rgba(255,255,255,.08)" stroke-width="1.5"/>
-            <circle cx="462" cy="298" r="17" fill="#1c1c22"/>
-            <circle cx="462" cy="298" r="7" fill="#FFD60A"/>
-            <circle cx="462" cy="281" r="3" fill="rgba(255,255,255,.18)"/>
-            <circle cx="462" cy="315" r="3" fill="rgba(255,255,255,.18)"/>
-            <circle cx="445" cy="298" r="3" fill="rgba(255,255,255,.18)"/>
-            <circle cx="479" cy="298" r="3" fill="rgba(255,255,255,.18)"/>
-
-
-            <defs>
-              <linearGradient id="wSide" x1="394" y1="142" x2="516" y2="204" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="rgba(255,255,255,.18)"/>
-                <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
-              </linearGradient>
-              <linearGradient id="wFront" x1="518" y1="148" x2="534" y2="210" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="rgba(255,255,255,.12)"/>
-                <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
-              </linearGradient>
-              <radialGradient id="hLight" cx="30%" cy="20%" r="80%">
-                <stop offset="0%" stop-color="white" stop-opacity=".7"/>
-                <stop offset="100%" stop-color="rgba(255,200,0,0)" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-          </svg>
-        </div>
-      </div>
+      <figure class="hero-photo">
+        <img src="assets/img/van-white.webp" alt="White Ram ProMaster high-roof cargo van used for expedited commercial freight" width="1400" height="914"/>
+        <figcaption>Ram ProMaster high-roof cargo van</figcaption>
+      </figure>
     </div>
   </section>
 
-  <!-- SERVICES -->
-  <!-- COVERAGE -->
-  <section id="coverage">
+  <section id="company" class="band-light">
     <div class="container">
-      <div class="fade" style="margin-bottom:2rem">
-        <div class="sec-label">Coverage</div>
-        <div class="sec-title">Anywhere in Texas</div>
+      <div class="fade" style="margin-bottom:1.6rem">
+        <div class="sec-label">Company</div>
+        <div class="sec-title">Direct freight for Texas businesses.</div>
       </div>
-      <div class="cov-wrap fade">
-        <div class="map-badge"><span class="mb-dot"></span>Live coverage · Statewide</div>
-        <div id="txmap"></div>
+      <div class="intro-grid fade">
+        <div class="glass-card">
+          <p>Paps Texas Logistics LLC is an owner-operated transportation company based in San Antonio, Texas, specializing in expedited cargo van transportation, dedicated routes and commercial freight delivery.</p>
+          <p>We focus on dependable transportation solutions for businesses requiring direct, efficient and professional freight services throughout Texas.</p>
+          <p>Our mission is simple: deliver reliability, professionalism and service that keeps your business moving.</p>
+        </div>
+        <div class="glass-card">
+          <p>The operation is built around one enclosed cargo van and direct communication with the people moving your freight. That keeps scheduling clear, handoffs short and accountability visible from pickup to delivery.</p>
+          <p>We work with commercial shippers, brokers, industrial suppliers and distributors that need urgent or recurring transportation without a large-fleet process.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="services" class="band-light">
+  <section id="services">
     <div class="container">
       <div class="fade" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem">
         <div>
           <div class="sec-label">Services</div>
-          <div class="sec-title">Hauling services</div>
+          <div class="sec-title">Transportation for commercial freight.</div>
         </div>
-        <p style="font-size:.85rem;color:var(--text3);max-width:280px;line-height:1.65">Flexible on-demand box truck capacity for shippers and brokers across Texas.</p>
+        <p class="sec-copy">Six focused services for businesses, brokers and distributors that need direct cargo van capacity in Texas.</p>
       </div>
       <div class="svc-grid fade">
-        <div class="svc-card">
-          <div class="svc-num">01</div>
-          <div class="svc-title">Last-Mile Delivery</div>
-          <div class="svc-desc">Final-leg freight from distribution centers to businesses and consumers. Lift gate equipped — no loading dock required.</div>
-          <span class="svc-tag">Residential · Commercial</span>
+        <article class="svc-card">
+          <img src="assets/img/van-hero.webp" alt="Ram ProMaster cargo van prepared for expedited freight" loading="lazy" width="1400" height="1049"/>
+          <div class="svc-body">
+            <div class="svc-num">01</div>
+            <h3 class="svc-title">Expedited Freight</h3>
+            <p class="svc-desc">Direct transportation for urgent and time-sensitive shipments.</p>
+            <ul class="svc-benefits"><li>Point-to-point cargo van service</li><li>Built for commercial deadlines</li><li>Clear communication from pickup to delivery</li></ul>
+            <a class="btn-hero" href="#quote">Request a Quote</a>
+          </div>
+        </article>
+        <article class="svc-card">
+          <img src="assets/img/svc-routes.webp" alt="Warehouse inventory prepared for scheduled commercial deliveries" loading="lazy" width="1400" height="933"/>
+          <div class="svc-body">
+            <div class="svc-num">02</div>
+            <h3 class="svc-title">Dedicated Routes</h3>
+            <p class="svc-desc">Scheduled transportation services for businesses requiring recurring deliveries.</p>
+            <ul class="svc-benefits"><li>Repeat pickup and delivery windows</li><li>Consistent handling for regular freight</li><li>Useful for distributors and suppliers</li></ul>
+            <a class="btn-hero" href="#quote">Request a Quote</a>
+          </div>
+        </article>
+        <article class="svc-card">
+          <img src="assets/img/svc-auto.webp" alt="Automotive engine components representing industrial parts transportation" loading="lazy" width="1400" height="787"/>
+          <div class="svc-body">
+            <div class="svc-num">03</div>
+            <h3 class="svc-title">Automotive &amp; Industrial Logistics</h3>
+            <p class="svc-desc">Transportation of automotive parts, industrial components, tools and commercial supplies.</p>
+            <ul class="svc-benefits"><li>Enclosed cargo protection</li><li>Direct delivery to shops and plants</li><li>Suited to time-sensitive parts orders</li></ul>
+            <a class="btn-hero" href="#quote">Request a Quote</a>
+          </div>
+        </article>
+        <article class="svc-card">
+          <img src="assets/img/svc-medical.webp" alt="Stethoscope and laptop representing non-temperature-controlled medical supply transportation" loading="lazy" width="1400" height="933"/>
+          <div class="svc-body">
+            <div class="svc-num">04</div>
+            <h3 class="svc-title">Medical Supply Transportation</h3>
+            <p class="svc-desc">Transportation of non-temperature-controlled medical supplies and equipment, subject to applicable handling requirements.</p>
+            <ul class="svc-benefits"><li>Enclosed commercial transport</li><li>Direct facility-to-facility delivery</li><li>Handled only when requirements can be met</li></ul>
+            <a class="btn-hero" href="#quote">Request a Quote</a>
+          </div>
+        </article>
+        <article class="svc-card">
+          <img src="assets/img/svc-airport.webp" alt="Commercial aircraft at an airport terminal for airport freight transfer context" loading="lazy" width="1400" height="934"/>
+          <div class="svc-body">
+            <div class="svc-num">05</div>
+            <h3 class="svc-title">Airport Freight Transfers</h3>
+            <p class="svc-desc">Commercial airport cargo transportation and transfers, subject to airport access requirements.</p>
+            <ul class="svc-benefits"><li>Coordinated pickup and delivery windows</li><li>Direct cargo van transfers</li><li>Booked only when access can be arranged</li></ul>
+            <a class="btn-hero" href="#quote">Request a Quote</a>
+          </div>
+        </article>
+        <article class="svc-card">
+          <img src="assets/img/van-front.webp" alt="Ram ProMaster cargo van used for commercial last-mile delivery" loading="lazy" width="1400" height="1050"/>
+          <div class="svc-body">
+            <div class="svc-num">06</div>
+            <h3 class="svc-title">Commercial Last-Mile Delivery</h3>
+            <p class="svc-desc">Direct deliveries from distribution centers to commercial locations.</p>
+            <ul class="svc-benefits"><li>Business-to-business deliveries</li><li>Rear and side cargo access</li><li>Direct routing without extra terminals</li></ul>
+            <a class="btn-hero" href="#quote">Request a Quote</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="equipment" class="band-light">
+    <div class="container">
+      <div class="fade" style="margin-bottom:1.8rem">
+        <div class="sec-label">Our Equipment</div>
+        <div class="sec-title">Built for the load.</div>
+      </div>
+      <div class="equip-grid fade">
+        <div class="gallery">
+          <figure><img src="assets/img/van-highroof.webp" alt="Front exterior of a Ram ProMaster high-roof cargo van" loading="lazy"/><figcaption>Front exterior</figcaption></figure>
+          <figure><img src="assets/img/van-front.webp" alt="Side exterior of a Ram ProMaster cargo van" loading="lazy"/><figcaption>Side exterior</figcaption></figure>
+          <figure><img src="assets/img/van-rear.webp" alt="Rear cargo doors of a Ram ProMaster cargo van" loading="lazy"/><figcaption>Rear cargo doors</figcaption></figure>
+          <figure><img src="assets/img/van-2015.webp" alt="Ram ProMaster high-roof cargo van with side door open showing the cargo area" loading="lazy"/><figcaption>Side door and cargo area</figcaption></figure>
+          <figure><img src="assets/img/van-hero.webp" alt="Three-quarter view of a Ram ProMaster high-roof cargo van" loading="lazy"/><figcaption>High-roof profile</figcaption></figure>
+          <figure><img src="assets/img/van-white.webp" alt="White Ram ProMaster cargo van showing enclosed cargo body" loading="lazy"/><figcaption>Enclosed cargo body</figcaption></figure>
         </div>
-        <div class="svc-card">
-          <div class="svc-num">02</div>
-          <div class="svc-title">Regional Hauls</div>
-          <div class="svc-desc">City-to-city loads across Texas — major corridors and secondary markets covered with consistent reliability.</div>
-          <span class="svc-tag">Statewide · Texas</span>
-        </div>
-        <div class="svc-card">
-          <div class="svc-num">03</div>
-          <div class="svc-title">Expedited Loads</div>
-          <div class="svc-desc">Time-sensitive freight that can't wait. Same-day and next-day pickup available on request — we move fast.</div>
-          <span class="svc-tag">Same-Day · Next-Day</span>
-        </div>
-        <div class="svc-card">
-          <div class="svc-num">04</div>
-          <div class="svc-title">White-Glove Freight</div>
-          <div class="svc-desc">Blanket-wrapped and E-track strapped for furniture, high-value equipment, and fragile cargo that demands care.</div>
-          <span class="svc-tag">Furniture · Equipment</span>
+        <div class="fleet-specs">
+          <div class="fs-label">Primary vehicle</div>
+          <div class="fs-title">2021 Ram ProMaster 3500</div>
+          <p class="fs-sub">Extended wheelbase, high roof, enclosed cargo van. One operating unit for direct commercial freight.</p>
+          <ul class="spec-list">
+            <li class="spec-li"><span>Cargo length</span><b>160.2 in</b></li>
+            <li class="spec-li"><span>Interior cargo width</span><b>75.6 in</b></li>
+            <li class="spec-li"><span>Interior cargo height</span><b>77.1 in</b></li>
+            <li class="spec-li"><span>Width between wheel wells</span><b>56.0 in</b></li>
+            <li class="spec-li"><span>Rear door opening</span><b>63.4 × 70.5 in</b></li>
+            <li class="spec-li"><span>Side door opening</span><b>49.2 × 69.1 in</b></li>
+            <li class="spec-li"><span>GVWR</span><b>9,350 lb</b></li>
+            <li class="spec-li"><span>Available payload</span><b>Confirmed per shipment</b></li>
+          </ul>
+          <p class="note">Cargo dimensions and GVWR are manufacturer specifications for the 2021 Ram ProMaster 3500 159-inch extended high-roof cargo van. Actual available payload is confirmed for each shipment after accounting for the vehicle’s empty weight, passengers, tools and equipment. Manufacturer maximum payload is not published as usable freight capacity.</p>
+          <div class="feat-row">
+            <span class="feat">Protective metal bulkhead</span>
+            <span class="feat">Two-wheel dolly</span>
+            <span class="feat">Rear cargo access</span>
+            <span class="feat">Side cargo access</span>
+            <span class="feat">Secure enclosed cargo area</span>
+          </div>
+          <p class="note">Photos show Ram ProMaster cargo vans of this class. Unit-specific photos of the operating vehicle are available on request.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- QUOTE -->
-  <!-- FLEET -->
-  <section id="fleet" class="band-light">
+  <section id="credentials">
     <div class="container">
-      <div class="fade" style="margin-bottom:2rem">
-        <div class="sec-label">Fleet</div>
-        <div class="sec-title">Built for the load</div>
+      <div class="fade" style="margin-bottom:1.2rem">
+        <div class="sec-label">Insurance &amp; Credentials</div>
+        <div class="sec-title">Verified operating information.</div>
+        <p class="sec-copy" style="margin-top:.8rem">Published credentials reflect current public FMCSA records. A certificate of insurance is available upon request.</p>
       </div>
-      <div class="fleet-wrap fade">
-        <div class="fleet-dark">
-          <svg width="100%" viewBox="0 0 560 360" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-width:440px;position:relative;z-index:1;transform:scaleX(-1);filter:drop-shadow(0 20px 40px rgba(0,0,0,.4))">
-            <!-- ground shadow ellipse -->
-            <ellipse cx="272" cy="346" rx="248" ry="14" fill="rgba(0,0,0,.22)"/>
+      <div class="cred-grid fade">
+        <article class="cred-card"><h3>USDOT Number</h3><p>7079976 · Active</p></article>
+        <article class="cred-card"><h3>MC Authority</h3><p>MC-70352001 · Motor carrier of property, except household goods</p></article>
+        <article class="cred-card"><h3>Operating Authority</h3><p>Authorized for hire · Interstate</p></article>
+        <article class="cred-card"><h3>Commercial Auto Liability</h3><p>$300,000 on file with FMCSA</p></article>
+        <article class="cred-card"><h3>Cargo Insurance</h3><p>Not listed on the current FMCSA insurance filing. Ask for the current certificate before booking.</p></article>
+        <article class="cred-card"><h3>Certificate of Insurance</h3><p>Available upon request for shippers and brokers.</p></article>
+      </div>
+    </div>
+  </section>
 
-            <!-- ══ BOX BODY ══ -->
-            <!-- TOP FACE (3/4 view, going into depth) -->
-            <polygon points="15,98 390,98 432,62 57,62" fill="#383840"/>
-            <!-- top face highlight edge -->
-            <polygon points="15,98 390,98 390,94 15,94" fill="rgba(255,255,255,.06)"/>
+  <section id="coverage" class="band-light">
+    <div class="container">
+      <div class="fade" style="margin-bottom:1.6rem">
+        <div class="sec-label">Service Areas</div>
+        <div class="sec-title">Serving businesses throughout Texas.</div>
+      </div>
+      <div class="cov-wrap fade">
+        <div class="map-badge"><span class="mb-dot"></span>Service markets · Texas</div>
+        <div id="txmap" role="application" aria-label="Interactive map of Texas service markets"></div>
+      </div>
+      <div class="markets fade">
+        <article class="market-card">
+          <h3>Primary markets</h3>
+          <p>San Antonio, Austin and Laredo. San Antonio is the company base. The other cities are service markets, not additional offices or parked vehicles.</p>
+        </article>
+        <article class="market-card">
+          <h3>Extended markets</h3>
+          <p>Houston, Dallas-Fort Worth, Corpus Christi, McAllen and the Rio Grande Valley. Extended service areas available upon request.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-            <!-- LEFT BACK SLIVER -->
-            <polygon points="15,98 57,62 57,258 15,288" fill="#18181c"/>
-
-            <!-- MAIN SIDE FACE -->
-            <rect x="15" y="98" width="375" height="190" fill="#2d2d33"/>
-
-            <!-- WHITE STRIPE -->
-            <rect x="15" y="213" width="375" height="18" fill="rgba(255,255,255,.14)"/>
-            <rect x="15" y="213" width="375" height="3" fill="#fff" opacity=".85"/>
-            <rect x="15" y="228" width="375" height="3" fill="#fff" opacity=".5"/>
-
-            <!-- PAPS lettering — centered in box body -->
-            <text x="202" y="162" text-anchor="middle" fill="rgba(255,255,255,.92)" font-size="54" font-family="Inter,sans-serif" font-weight="900" letter-spacing="10" transform="translate(405,0) scale(-1,1)">PAPS</text>
-            <!-- on time — right-aligned with end of PAPS, above stripes -->
-            <text x="281" y="188" text-anchor="end" fill="rgba(255,255,255,.65)" font-size="17" font-family="Inter,sans-serif" font-weight="600" letter-spacing="4" transform="translate(405,0) scale(-1,1)">on time</text>
-
-            <!-- Rear door frame -->
-            <rect x="11" y="98" width="5" height="190" fill="#1a1a1e"/>
-            <!-- rear door handle bar -->
-            <rect x="9" y="172" width="8" height="44" rx="3" fill="#FFD60A" opacity=".9"/>
-            <rect x="9" y="172" width="8" height="6" rx="2" fill="rgba(255,255,255,.4)"/>
-
-            <!-- ══ CAB ══ -->
-            <!-- Cab side face -->
-            <rect x="390" y="134" width="126" height="154" fill="#222228"/>
-
-            <!-- Cab top face (3/4) -->
-            <polygon points="390,134 432,98 536,98 516,134" fill="#2e2e36"/>
-
-            <!-- Cab front face -->
-            <polygon points="516,134 536,98 536,280 516,288" fill="#16161a"/>
-
-            <!-- Cab roof arch (rounded top) -->
-            <path d="M390,134 Q390,110 410,104 L500,104 Q524,104 516,134 Z" fill="#28282e"/>
-
-            <!-- Windshield (side) -->
-            <rect x="394" y="142" width="122" height="62" rx="4" fill="rgba(20,60,100,.88)"/>
-            <rect x="394" y="142" width="122" height="62" rx="4" fill="url(#fwSide)"/>
-            <!-- windshield glare streak -->
-            <rect x="398" y="146" width="52" height="9" rx="4" fill="rgba(255,255,255,.07)"/>
-
-            <!-- Windshield (front face) -->
-            <polygon points="518,148 534,118 534,202 518,210" fill="rgba(20,60,100,.9)"/>
-            <polygon points="518,148 534,118 534,202 518,210" fill="url(#fwFront)"/>
-
-            <!-- Cab side window (small) -->
-            <rect x="390" y="145" width="16" height="42" rx="3" fill="rgba(20,60,100,.8)"/>
-
-            <!-- door divider line -->
-            <line x1="390" y1="118" x2="516" y2="118" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
-            <line x1="390" y1="210" x2="516" y2="210" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
-
-            <!-- door handle -->
-            <rect x="402" y="226" width="22" height="5" rx="2.5" fill="rgba(255,255,255,.18)"/>
-
-            <!-- Headlight (front face) -->
-            <rect x="519" y="220" width="14" height="28" rx="3" fill="#FFD60A" opacity=".9"/>
-            <rect x="519" y="220" width="14" height="28" rx="3" fill="url(#fhLight)"/>
-            <!-- headlight lens lines -->
-            <line x1="523" y1="222" x2="523" y2="246" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
-            <line x1="527" y1="222" x2="527" y2="246" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
-
-            <!-- Fog light -->
-            <rect x="519" y="254" width="14" height="10" rx="2" fill="rgba(255,200,80,.6)"/>
-
-            <!-- Front grill (front face) -->
-            <rect x="517" y="268" width="16" height="14" rx="2" fill="#111"/>
-            <line x1="521" y1="269" x2="521" y2="281" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
-            <line x1="525" y1="269" x2="525" y2="281" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
-            <line x1="529" y1="269" x2="529" y2="281" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
-
-            <!-- Front bumper -->
-            <polygon points="516,288 536,276 536,298 516,298" fill="#2a2a30"/>
-
-            <!-- Marker lights -->
-            <rect x="392" y="132" width="12" height="5" rx="2" fill="#FF9F0A" opacity=".9"/>
-            <rect x="392" y="132" width="12" height="5" rx="2" fill="rgba(255,160,40,.3)"/>
-
-            <!-- Exhaust stack -->
-            <rect x="520" y="24" width="10" height="76" rx="4" fill="#3a3a3e"/>
-            <rect x="519" y="22" width="12" height="6" rx="3" fill="#4a4a50"/>
-            <!-- smoke -->
-            <circle cx="525" cy="14" r="8" fill="rgba(180,180,180,.05)"/>
-            <circle cx="530" cy="5" r="6" fill="rgba(180,180,180,.03)"/>
-
-            <!-- Side mirror -->
-            <rect x="386" y="154" width="9" height="18" rx="2" fill="#2e2e34"/>
-            <rect x="378" y="156" width="10" height="14" rx="2" fill="#222228" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
-
-            <!-- ══ CHASSIS / UNDERCARRIAGE ══ -->
-            <rect x="15" y="284" width="521" height="14" rx="4" fill="#131316"/>
-
-            <!-- ══ WHEELS ══ -->
-            <!-- Rear dual wheels -->
-            <circle cx="80" cy="298" r="28" fill="#0d0d10" stroke="rgba(255,255,255,.08)" stroke-width="1.5"/>
-            <circle cx="80" cy="298" r="17" fill="#1c1c22"/>
-            <circle cx="80" cy="298" r="7" fill="#FFD60A"/>
-            <circle cx="80" cy="281" r="3" fill="rgba(255,255,255,.18)"/>
-            <circle cx="80" cy="315" r="3" fill="rgba(255,255,255,.18)"/>
-            <circle cx="63" cy="298" r="3" fill="rgba(255,255,255,.18)"/>
-            <circle cx="97" cy="298" r="3" fill="rgba(255,255,255,.18)"/>
-
-            <circle cx="114" cy="298" r="28" fill="#0d0d10" stroke="rgba(255,255,255,.08)" stroke-width="1.5"/>
-            <circle cx="114" cy="298" r="17" fill="#1c1c22"/>
-            <circle cx="114" cy="298" r="7" fill="#FFD60A"/>
-
-            <!-- Mid wheel -->
-            <circle cx="252" cy="298" r="28" fill="#0d0d10" stroke="rgba(255,255,255,.06)" stroke-width="1.5"/>
-            <circle cx="252" cy="298" r="17" fill="#1c1c22"/>
-            <circle cx="252" cy="298" r="7" fill="#FFD60A"/>
-
-            <!-- Front wheel -->
-            <circle cx="462" cy="298" r="28" fill="#0d0d10" stroke="rgba(255,255,255,.08)" stroke-width="1.5"/>
-            <circle cx="462" cy="298" r="17" fill="#1c1c22"/>
-            <circle cx="462" cy="298" r="7" fill="#FFD60A"/>
-            <circle cx="462" cy="281" r="3" fill="rgba(255,255,255,.18)"/>
-            <circle cx="462" cy="315" r="3" fill="rgba(255,255,255,.18)"/>
-            <circle cx="445" cy="298" r="3" fill="rgba(255,255,255,.18)"/>
-            <circle cx="479" cy="298" r="3" fill="rgba(255,255,255,.18)"/>
-
-
-            <defs>
-              <linearGradient id="fwSide" x1="394" y1="142" x2="516" y2="204" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="rgba(255,255,255,.18)"/>
-                <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
-              </linearGradient>
-              <linearGradient id="fwFront" x1="518" y1="148" x2="534" y2="210" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="rgba(255,255,255,.12)"/>
-                <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
-              </linearGradient>
-              <radialGradient id="fhLight" cx="30%" cy="20%" r="80%">
-                <stop offset="0%" stop-color="white" stop-opacity=".7"/>
-                <stop offset="100%" stop-color="rgba(255,200,0,0)" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-          </svg>
-          <div class="fleet-cap">20 ft · Lift Gate · GPS Tracked</div>
+  <section id="about">
+    <div class="container">
+      <div class="about-grid fade">
+        <div class="about-photo">
+          <img src="assets/img/van-hero.webp" alt="Ram ProMaster high-roof cargo van representing Paps Texas Logistics equipment" loading="lazy"/>
         </div>
-        <div class="fleet-specs">
-          <div class="fs-label">Specifications</div>
-          <div class="fs-title">20 ft Box Truck</div>
-          <div class="fs-sub">Fully equipped for commercial and residential delivery. Everything on the truck, every load.</div>
-          <ul class="spec-list">
-            <li class="spec-li"><span class="spec-check">✓</span>20 ft Box Truck</li>
-            <li class="spec-li"><span class="spec-check">✓</span>Lift Gate — no loading dock required</li>
-            <li class="spec-li"><span class="spec-check">✓</span>Load Tracks & E-Track Straps</li>
-            <li class="spec-li"><span class="spec-check">✓</span>Moving Blankets — furniture-grade</li>
-            <li class="spec-li"><span class="spec-check">✓</span>Pallet Jack onboard</li>
-            <li class="spec-li"><span class="spec-check">✓</span>Real-Time ELD & GPS Tracking</li>
-            <li class="spec-li"><span class="spec-check">✓</span>DOT Medical Certification</li>
-          </ul>
+        <div class="about-copy">
+          <div class="sec-label">About Us</div>
+          <div class="sec-title">A reliable transportation partner.</div>
+          <p>Paps Texas Logistics LLC is committed to providing dependable transportation solutions for businesses throughout Texas.</p>
+          <p>As an owner-operated company, we emphasize direct communication, professional service and dependable freight transportation.</p>
+          <p>Our goal is to build long-term relationships with businesses that value reliability and accountability.</p>
+          <p>USDOT 7079976 · MC-70352001 · Commercial auto liability $300,000 · San Antonio, Texas</p>
+          <div class="contact-actions">
+            <a class="btn-hero" href="#quote">Request a Quote</a>
+            <a class="btn-hero-ghost" href="tel:+12107497995">Call Now</a>
+          </div>
         </div>
       </div>
     </div>
@@ -1342,48 +533,91 @@
       <div class="quote-outer fade">
         <div class="quote-wrap">
           <div>
-            <div class="q-label">Get a Quote</div>
-            <div class="q-title">Request<br/>a Load</div>
-            <div class="q-desc">Tell us about your freight and we'll get back within the hour with pricing and availability.</div>
+            <div class="q-label">Request a Quote</div>
+            <div class="q-title">Tell us about<br/>the freight.</div>
+            <p class="q-desc">Send the shipment details and we will review capacity, routing and timing before confirming a quote. Availability is confirmed per request.</p>
             <div class="q-contacts">
-              <div class="qc"><div class="qc-badge">📞</div>+1 (210) 749-7995</div>
-              <div class="qc"><div class="qc-badge">✉️</div>admin@papstexaslogistics.com</div>
-              <div class="qc"><div class="qc-badge">🕐</div>Available 24/7</div>
-              <div class="qc"><div class="qc-badge">⚡</div>30-min response</div>
-            </div>
-            <div class="q-promise">
-              <div class="q-promise-item">Send your freight details — no commitment</div>
-              <div class="q-promise-item">We confirm pricing & dispatch within 30 minutes</div>
-              <div class="q-promise-item">GPS-tracked from pickup to delivery</div>
+              <div class="qc"><a href="tel:+12107497995">+1 (210) 749-7995</a></div>
+              <div class="qc"><a href="mailto:admin@papstexaslogistics.com">admin@papstexaslogistics.com</a></div>
+              <div class="qc">San Antonio, Texas</div>
             </div>
           </div>
           <div class="form-glass">
-            <div class="form-h">Freight Details</div>
-            <form data-form="quote" data-subject="Quote Request — Paps Texas Logistics" onsubmit="go(event)">
-              <div class="hp" aria-hidden="true"><label>Website</label><input name="website" type="text" tabindex="-1" autocomplete="off"/></div>
-              <div class="fgrid">
-                <div class="fg"><label for="q-pickup">Pickup ZIP</label><input id="q-pickup" name="pickup_zip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="77001" maxlength="5" required/></div>
-                <div class="fg"><label for="q-drop">Drop-off ZIP</label><input id="q-drop" name="dropoff_zip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="75201" maxlength="5" required/></div>
-                <div class="fg">
-                  <label for="q-commodity">Commodity</label>
-                  <select id="q-commodity" name="commodity" required>
-                    <option value="">Select…</option>
-                    <option>General Freight</option>
-                    <option>Furniture / Appliances</option>
-                    <option>Palletized Goods</option>
-                    <option>Building Materials</option>
-                    <option>Equipment</option>
-                    <option>Other</option>
-                  </select>
+            <form id="quoteForm" data-form="quote" novalidate>
+              <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"/></div>
+              <input type="hidden" name="form_started" id="formStarted"/>
+              <p class="form-status form-status-top" role="status" aria-live="polite" hidden></p>
+
+              <div class="form-section">
+                <h3>Contact information</h3>
+                <div class="fgrid">
+                  <div class="fg"><label for="company_name">Company name</label><input id="company_name" name="company_name" type="text" autocomplete="organization" required/></div>
+                  <div class="fg"><label for="contact_name">Contact name</label><input id="contact_name" name="contact_name" type="text" autocomplete="name" required/></div>
+                  <div class="fg"><label for="email">Business email</label><input id="email" name="email" type="email" autocomplete="email" required/></div>
+                  <div class="fg"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" required/></div>
                 </div>
-                <div class="fg"><label for="q-weight">Weight (lbs)</label><input id="q-weight" name="weight_lbs" type="number" min="1" step="1" placeholder="2000" required/></div>
-                <div class="fg"><label for="q-date">Pickup Date</label><input id="q-date" name="pickup_date" type="date" required/></div>
-                <div class="fg"><label for="q-contact">Phone or Email</label><input id="q-contact" name="contact" type="text" autocomplete="email" placeholder="(210) 000-0000" required/></div>
-                <div class="fg span2"><label for="q-notes">Notes</label><textarea id="q-notes" name="notes" placeholder="Liftgate needed? Appointment? Special handling…"></textarea></div>
               </div>
-              <button type="submit" class="submit-btn">Send Request →</button>
+
+              <div class="form-section">
+                <h3>Shipment information</h3>
+                <div class="fgrid">
+                  <div class="fg span2"><label for="pickup_address">Pickup address</label><input id="pickup_address" name="pickup_address" type="text" autocomplete="street-address" required/></div>
+                  <div class="fg"><label for="pickup_zip">Pickup ZIP code</label><input id="pickup_zip" name="pickup_zip" type="text" inputmode="numeric" maxlength="5" required/></div>
+                  <div class="fg"><label for="delivery_zip">Delivery ZIP code</label><input id="delivery_zip" name="delivery_zip" type="text" inputmode="numeric" maxlength="5" required/></div>
+                  <div class="fg span2"><label for="delivery_address">Delivery address</label><input id="delivery_address" name="delivery_address" type="text" required/></div>
+                  <div class="fg"><label for="pickup_date">Pickup date</label><input id="pickup_date" name="pickup_date" type="date" required/></div>
+                  <div class="fg"><label for="delivery_date">Requested delivery date</label><input id="delivery_date" name="delivery_date" type="date" required/></div>
+                  <div class="fg span2">
+                    <label for="service_type">Service type</label>
+                    <select id="service_type" name="service_type" required>
+                      <option value="">Select…</option>
+                      <option>Expedited Freight</option>
+                      <option>Dedicated Routes</option>
+                      <option>Automotive &amp; Industrial Logistics</option>
+                      <option>Medical Supply Transportation</option>
+                      <option>Airport Freight Transfers</option>
+                      <option>Commercial Last-Mile Delivery</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-section">
+                <h3>Freight details</h3>
+                <div class="fgrid">
+                  <div class="fg"><label for="weight_lbs">Total weight (lbs)</label><input id="weight_lbs" name="weight_lbs" type="number" min="1" step="1" required/></div>
+                  <div class="fg"><label for="pieces">Number of pieces</label><input id="pieces" name="pieces" type="number" min="1" step="1" required/></div>
+                  <div class="fg"><label for="pallets">Number of pallets, if applicable</label><input id="pallets" name="pallets" type="number" min="0" step="1"/></div>
+                  <div class="fg"><label for="length_in">Length (in)</label><input id="length_in" name="length_in" type="number" min="1" step="0.1" required/></div>
+                  <div class="fg"><label for="width_in">Width (in)</label><input id="width_in" name="width_in" type="number" min="1" step="0.1" required/></div>
+                  <div class="fg"><label for="height_in">Height (in)</label><input id="height_in" name="height_in" type="number" min="1" step="0.1" required/></div>
+                  <div class="fg span2"><label for="freight_description">Freight description</label><textarea id="freight_description" name="freight_description" required></textarea></div>
+                </div>
+              </div>
+
+              <div class="form-section">
+                <h3>Additional information</h3>
+                <div class="fgrid">
+                  <div class="fg"><label for="loading_requirements">Loading requirements</label><input id="loading_requirements" name="loading_requirements" type="text"/></div>
+                  <div class="fg"><label for="unloading_requirements">Unloading requirements</label><input id="unloading_requirements" name="unloading_requirements" type="text"/></div>
+                  <div class="fg">
+                    <label for="forklift">Forklift availability</label>
+                    <select id="forklift" name="forklift">
+                      <option value="">Select…</option>
+                      <option>Available at pickup</option>
+                      <option>Available at delivery</option>
+                      <option>Available at both</option>
+                      <option>Not available</option>
+                    </select>
+                  </div>
+                  <div class="fg"><label for="delivery_deadline">Delivery deadline</label><input id="delivery_deadline" name="delivery_deadline" type="text" placeholder="Date or time window"/></div>
+                  <div class="fg span2"><label for="notes">Additional instructions</label><textarea id="notes" name="notes"></textarea></div>
+                </div>
+              </div>
+
+              <button type="submit" class="submit-btn">Request a Freight Quote</button>
               <p class="form-status" role="status" aria-live="polite" hidden></p>
-              <p class="form-note" style="color:rgba(255,255,255,.25)">We respond within 30 minutes during business hours.</p>
+              <p class="form-note">Quotes go to admin@papstexaslogistics.com. We confirm availability before accepting a load.</p>
             </form>
           </div>
         </div>
@@ -1391,102 +625,96 @@
     </div>
   </section>
 
-  <!-- FOOTER + CAREERS -->
-  <footer id="careers">
-    <div class="foot-wrap">
-
-      <!-- Drive with PAPS -->
-      <div class="quote-outer careers-outer fade">
-        <div class="quote-wrap">
-          <div>
-            <div class="q-label">Careers</div>
-            <div class="q-title">Drive with<br/>PAPS</div>
-            <div class="q-desc">We hire safe, dependable professionals. Competitive pay, consistent loads.</div>
-            <div class="req-list">
-              <div class="req">🛡️&ensp;No accidents in 3 years</div>
-              <div class="req">🔍&ensp;Background check required</div>
-              <div class="req">🩺&ensp;DOT Medical Card — paid by us</div>
-              <div class="req">🚫&ensp;Drug-free — zero tolerance</div>
-            </div>
-          </div>
-          <div class="form-glass">
-            <div class="form-h">Express Interest</div>
-            <p class="form-intro">Quick form — we'll walk you through the DOT application.</p>
-            <form data-form="driver" data-subject="Driver Application — Paps Texas Logistics" onsubmit="go(event)">
-              <div class="hp" aria-hidden="true"><label>Website</label><input name="website" type="text" tabindex="-1" autocomplete="off"/></div>
-              <div class="fgrid" style="gap:.65rem">
-                <div class="fg"><label for="d-name">Name</label><input id="d-name" name="name" type="text" autocomplete="name" placeholder="Full name" required/></div>
-                <div class="fg"><label for="d-phone">Phone</label><input id="d-phone" name="phone" type="tel" autocomplete="tel" placeholder="(210) 000-0000" required/></div>
-                <div class="fg span2"><label for="d-email">Email</label><input id="d-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required/></div>
-                <div class="fg span2">
-                  <label for="d-exp">Experience</label>
-                  <select id="d-exp" name="experience" required>
-                    <option value="">Select…</option>
-                    <option>Less than 1 year</option>
-                    <option>1 – 3 years</option>
-                    <option>3 – 5 years</option>
-                    <option>5+ years</option>
-                  </select>
-                </div>
-              </div>
-              <button type="submit" class="submit-btn">Apply Now →</button>
-              <p class="form-status" role="status" aria-live="polite" hidden></p>
-            </form>
-          </div>
-        </div>
+  <section id="contact" class="band-light">
+    <div class="container">
+      <div class="fade" style="margin-bottom:1.5rem">
+        <div class="sec-label">Contact</div>
+        <div class="sec-title">Talk with Paps Texas Logistics.</div>
       </div>
-
-      <div class="foot-divider"></div>
-
-      <!-- Footer bottom -->
-      <div class="foot-top">
-        <div>
-          <div class="f-brand">
-            <div class="f-icon">🚛</div>
-            <span class="f-name">PAPS Logistics</span>
+      <div class="contact-grid fade">
+        <div class="glass-card">
+          <p><strong>Paps Texas Logistics LLC</strong><br/>San Antonio, Texas</p>
+          <p>Business phone: <a href="tel:+12107497995">+1 (210) 749-7995</a><br/>
+          Business email: <a href="mailto:admin@papstexaslogistics.com">admin@papstexaslogistics.com</a><br/>
+          Website: <a href="https://www.papstexaslogistics.com/">www.papstexaslogistics.com</a></p>
+          <div class="contact-actions">
+            <a class="btn-hero" href="tel:+12107497995">Call Now</a>
+            <a class="btn-hero-ghost" href="mailto:admin@papstexaslogistics.com">Send Email</a>
+            <a class="btn-hero-ghost" href="#quote">Request a Quote</a>
           </div>
-          <div class="f-about">On-demand 20 ft box truck capacity for shippers and brokers throughout Texas.</div>
         </div>
-        <div class="foot-col">
-          <h4>Navigation</h4>
-          <ul>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#fleet">Fleet</a></li>
-            <li><a href="#quote">Get a Quote</a></li>
-            <li><a href="#careers">Careers</a></li>
-          </ul>
-        </div>
-        <div class="foot-col">
-          <h4>Contact</h4>
-          <ul>
-            <li><a href="tel:+12107497995">📞 +1 (210) 749-7995</a></li>
-            <li><a href="mailto:admin@papstexaslogistics.com">✉️ admin@papstexaslogistics.com</a></li>
-            <li><a href="#quote">⚡ Request a Quote</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="foot-bottom">
-        <div>© 2026 PAPS Logistics · Texas · All rights reserved</div>
-        <div class="f-badges">
-          <span class="f-badge">USDOT# <b>7079976</b></span>
-          <span class="f-badge">MC# <b>70352001</b></span>
-          <span class="f-badge">Cargo Insurance <b>$100K</b></span>
-          <span class="f-badge">Liability <b>$1M</b></span>
+        <div class="glass-card">
+          <p>Use the quote form for shipment details, or call and email for scheduling questions. We review each request against the cargo van’s actual capacity and the requested service area.</p>
+          <p>Certificate of insurance, equipment details and dedicated-route discussions are available on request. Box truck rental is on the <a href="renta.html">Renta</a> page.</p>
         </div>
       </div>
     </div>
-  </footer>
-
+  </section>
 </div>
 
+<footer>
+  <div class="foot-wrap">
+    <div class="foot-top">
+      <div>
+        <div class="f-name">Paps Texas Logistics LLC</div>
+        <div class="f-about">PAPS on time.<br/>Expedited Cargo Van Logistics<br/>San Antonio, Texas</div>
+      </div>
+      <div class="foot-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#equipment">Equipment</a></li>
+          <li><a href="#coverage">Service Areas</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="renta.html">Renta</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#quote">Request a Quote</a></li>
+          <li><a href="renta.html">Renta de box truck</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms and Conditions</a></li>
+          <li><a href="tel:+12107497995">+1 (210) 749-7995</a></li>
+          <li><a href="mailto:admin@papstexaslogistics.com">admin@papstexaslogistics.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 Paps Texas Logistics LLC · All rights reserved</div>
+      <div class="f-badges">
+        <span class="f-badge">USDOT# <b>7079976</b></span>
+        <span class="f-badge">MC# <b>70352001</b></span>
+        <span class="f-badge">Liability <b>$300K</b></span>
+      </div>
+    </div>
+    <p class="photo-credit">Vehicle and service photographs are representative images of Ram ProMaster cargo vans and commercial freight settings. Wikimedia Commons photos are used under their respective Creative Commons licenses. Unit-specific photos are available on request.</p>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-  // Nav active pill
+  const navInner = document.getElementById('navInner');
+  const navToggle = document.getElementById('navToggle');
   const pill = document.getElementById('navPill');
   const navLinks = document.querySelectorAll('#navLinks a');
-  const sections = ['home','services','fleet','quote','careers'];
+  const sections = ['home','services','equipment','coverage','about','quote','contact'];
+
+  navToggle.addEventListener('click', () => {
+    const open = navInner.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  navLinks.forEach(a => a.addEventListener('click', () => {
+    navInner.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
 
   function movePill(el){
-    if(!el){pill.style.opacity='0';return;}
+    if(!el || window.innerWidth <= 1080){ pill.style.opacity='0'; return; }
     const nav = document.getElementById('navLinks');
     const nr = nav.getBoundingClientRect();
     const er = el.getBoundingClientRect();
@@ -1494,269 +722,166 @@
     pill.style.left=(er.left - nr.left)+'px';
     pill.style.width=er.width+'px';
   }
-
   function updateActive(){
     let current='home';
     sections.forEach(id=>{
       const sec=document.getElementById(id);
-      if(sec && sec.getBoundingClientRect().top <= 100) current=id;
+      if(sec && sec.getBoundingClientRect().top <= 120) current=id;
     });
     navLinks.forEach(a=>{
-      const isActive = a.getAttribute('href')==='#'+current;
-      a.classList.toggle('active', isActive);
-      if(isActive) movePill(a);
+      const href = a.getAttribute('href');
+      a.classList.toggle('active', href==='#'+current);
+      if(href==='#'+current) movePill(a);
     });
   }
-
   pill.style.opacity='0';
-  // show pill on home by default after render
-  requestAnimationFrame(()=>{ updateActive(); });
+  requestAnimationFrame(updateActive);
+  if(location.hash){
+    const target=document.querySelector(location.hash);
+    if(target) setTimeout(()=>target.scrollIntoView(), 50);
+  }
   window.addEventListener('scroll', updateActive, {passive:true});
+  window.addEventListener('resize', updateActive);
 
-  async function go(e){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(el=>{if(el.isIntersecting){el.target.classList.add('in');obs.unobserve(el.target);}});
+  },{threshold:.1});
+  document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+  setTimeout(()=>document.querySelectorAll('.fade').forEach(el=>el.classList.add('in')), 1200);
+
+  const form = document.getElementById('quoteForm');
+  const started = document.getElementById('formStarted');
+  started.value = String(Math.floor(Date.now()/1000));
+
+  function setStatus(status, msg, kind){
+    const nodes = form.querySelectorAll('.form-status');
+    nodes.forEach(node => {
+      node.hidden = !msg;
+      node.textContent = msg || '';
+      node.classList.toggle('is-ok', kind === 'ok');
+      node.classList.toggle('is-err', kind === 'err');
+    });
+    if(msg && kind === 'err'){
+      const top = form.querySelector('.form-status-top');
+      if(top) top.scrollIntoView({block:'center', behavior:'smooth'});
+    }
+  }
+
+  function validateQuote(data){
+    const required = ['company_name','contact_name','email','phone','pickup_address','pickup_zip','delivery_address','delivery_zip','pickup_date','delivery_date','service_type','weight_lbs','pieces','length_in','width_in','height_in','freight_description'];
+    for (const name of required){
+      const el = form.elements[name];
+      el.classList.remove('field-error');
+      if(!String(data[name]||'').trim()){ el.classList.add('field-error'); el.focus(); return 'Please complete every required field.'; }
+    }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){ form.elements.email.classList.add('field-error'); return 'Enter a valid business email.'; }
+    if(!/^\d{5}$/.test(data.pickup_zip) || !/^\d{5}$/.test(data.delivery_zip)){ return 'ZIP codes must be 5 digits.'; }
+    if((data.phone.replace(/\D/g,'')||'').length < 10){ form.elements.phone.classList.add('field-error'); return 'Enter a valid phone number.'; }
+    if(data.delivery_date < data.pickup_date){ form.elements.delivery_date.classList.add('field-error'); return 'Requested delivery date cannot be before pickup.'; }
+    return '';
+  }
+
+  form.addEventListener('submit', async (e)=>{
     e.preventDefault();
-    const form = e.target;
     const btn = form.querySelector('[type="submit"]');
     const status = form.querySelector('.form-status');
-    const orig = btn.innerHTML;
+    const orig = btn.textContent;
     const data = Object.fromEntries(new FormData(form));
+    if(data.website){ setStatus(status, 'Quote request received. We will reply shortly.', 'ok'); form.reset(); return; }
+    const problem = validateQuote(data);
+    if(problem){ setStatus(status, problem, 'err'); return; }
 
-    const setStatus = (msg, kind)=>{
-      if(!status) return;
-      status.hidden = !msg;
-      status.textContent = msg || '';
-      status.classList.toggle('is-ok', kind === 'ok');
-      status.classList.toggle('is-err', kind === 'err');
-    };
-
-    if(data.website){
-      setStatus('Sent. We will reply shortly.', 'ok');
-      form.reset();
-      return;
-    }
-
-    btn.innerHTML = 'Sending…';
+    btn.textContent = 'Sending…';
     btn.disabled = true;
-    setStatus('');
+    setStatus(status, '');
 
-    const kind = form.dataset.form || 'quote';
-    const payload = { ...data };
+    const payload = { ...data, form:'quote' };
     delete payload.website;
-    delete payload.form;
-    payload._subject = form.dataset.subject || 'New submission — PAPS Logistics';
-    payload._captcha = 'false';
-    payload._template = 'table';
 
-    if(kind === 'driver' && payload.email){
-      payload._replyto = payload.email;
-    } else if(kind === 'quote' && payload.contact && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.contact)){
-      payload._replyto = payload.contact;
-    }
-
-    const phpPayload = { ...data };
-    delete phpPayload.website;
-    phpPayload.form = kind;
-
-    async function viaPhp(){
-      const res = await fetch('/send.php', {
-        method:'POST',
-        headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body: JSON.stringify(phpPayload)
-      });
-      const j = await res.json().catch(()=>null);
-      if(j && j.ok) return true;
-      return j || { error: res.ok ? 'bad_response' : 'php_' + res.status };
-    }
-
-    async function viaFormSubmit(){
-      const res = await fetch('https://formsubmit.co/ajax/admin@papstexaslogistics.com', {
+    try{
+      const res = await fetch('send.php', {
         method:'POST',
         headers:{'Content-Type':'application/json','Accept':'application/json'},
         body: JSON.stringify(payload)
       });
       const j = await res.json().catch(()=>null);
-      if(j && (j.success === true || j.success === 'true')) return true;
-      return j || { error: 'formsubmit_' + res.status };
-    }
-
-    try{
-      let err = await viaPhp();
-      if(err !== true) err = await viaFormSubmit();
-      if(err !== true) throw new Error((err && err.message) || (err && err.error) || 'send');
-
-      btn.innerHTML = 'Sent';
-      setStatus('Got it. We will reply within 30 minutes during business hours.', 'ok');
+      if(!(j && j.ok)){
+        const fallback = await fetch('https://formsubmit.co/ajax/admin@papstexaslogistics.com', {
+          method:'POST',
+          headers:{'Content-Type':'application/json','Accept':'application/json'},
+          body: JSON.stringify({
+            ...payload,
+            _subject:'Freight quote — Paps Texas Logistics LLC',
+            _replyto: payload.email,
+            _captcha:'false',
+            _template:'table'
+          })
+        });
+        const fj = await fallback.json().catch(()=>null);
+        if(!(fj && (fj.success === true || fj.success === 'true'))){
+          throw new Error((j && (j.hint || j.error)) || 'send');
+        }
+      }
+      btn.textContent = 'Sent';
+      setStatus(status, 'Quote request received. We will review the shipment and reply by email or phone.', 'ok');
       form.reset();
-      setTimeout(()=>{ btn.innerHTML = orig; btn.disabled = false; }, 4000);
+      started.value = String(Math.floor(Date.now()/1000));
+      setTimeout(()=>{ btn.textContent = orig; btn.disabled = false; }, 4000);
     } catch(err){
-      console.error('Form error:', err);
-      setStatus('Could not send. Email us at admin@papstexaslogistics.com or call (210) 749-7995.', 'err');
-      btn.innerHTML = orig;
+      setStatus(status, 'Could not send. Email admin@papstexaslogistics.com or call (210) 749-7995.', 'err');
+      btn.textContent = orig;
       btn.disabled = false;
     }
-  }
-  const obs=new IntersectionObserver(entries=>{
-    entries.forEach(el=>{if(el.isIntersecting){el.target.classList.add('in');obs.unobserve(el.target);}});
-  },{threshold:.1});
-  document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+  });
 
-  // ─── Texas coverage map ───
-  const map = L.map('txmap',{
-    scrollWheelZoom:false,
-    zoomControl:true,
-    attributionControl:true
-  }).setView([31.2,-99.3],6);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
-    attribution:'&copy; OpenStreetMap contributors',
-    maxZoom:19
-  }).addTo(map);
-
+  const map = L.map('txmap',{scrollWheelZoom:false,zoomControl:true,attributionControl:true,tap:true}).setView([31.0,-99.2],6);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:19}).addTo(map);
   const cities = {
-    dallas:[32.78,-96.80], houston:[29.76,-95.36], austin:[30.27,-97.74],
-    sanantonio:[29.42,-98.49], elpaso:[31.76,-106.49],
-    lubbock:[33.58,-101.85], corpus:[27.80,-97.40], laredo:[27.51,-99.51],
-    amarillo:[35.19,-101.83], brownsville:[25.90,-97.50]
+    sanantonio:[29.42,-98.49], austin:[30.27,-97.74], laredo:[27.51,-99.51],
+    houston:[29.76,-95.36], dallas:[32.78,-96.80], corpus:[27.80,-97.40],
+    mcallen:[26.20,-98.23]
   };
   const routes = [
-    [cities.sanantonio, cities.houston],
     [cities.sanantonio, cities.austin],
-    [cities.austin, cities.dallas],
-    [cities.sanantonio, cities.dallas],
-    [cities.sanantonio, cities.elpaso],
     [cities.sanantonio, cities.laredo],
+    [cities.sanantonio, cities.houston],
+    [cities.austin, cities.dallas],
     [cities.sanantonio, cities.corpus],
-    [cities.sanantonio, cities.lubbock],
-    [cities.lubbock, cities.amarillo],
-    [cities.corpus, cities.brownsville],
-    [cities.houston, cities.corpus]
+    [cities.corpus, cities.mcallen]
   ];
   routes.forEach(r=>{
-    L.polyline(r,{color:'#1c1c1e',weight:2,opacity:.35,dashArray:'6 8'}).addTo(map);
+    L.polyline(r,{color:'#1c1c1e',weight:2,opacity:.28,dashArray:'6 8'}).addTo(map);
     L.polyline(r,{color:'#FF9F0A',weight:2.5,opacity:.85,dashArray:'2 14',className:'route-anim'}).addTo(map);
   });
-  const dot = (gold)=>L.divIcon({
+  const dot = (kind)=>L.divIcon({
     className:'',
-    html:`<div style="width:${gold?18:13}px;height:${gold?18:13}px;border-radius:50%;background:${gold?'linear-gradient(135deg,#FFD60A,#FF9F0A)':'#1c1c1e'};border:2.5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3)"></div>`,
-    iconSize:[gold?18:13,gold?18:13],iconAnchor:[gold?9:6.5,gold?9:6.5]
+    html:`<div style="width:${kind==='base'?18:13}px;height:${kind==='base'?18:13}px;border-radius:50%;background:${kind==='base'?'linear-gradient(135deg,#FFD60A,#FF9F0A)':kind==='primary'?'#114C5A':'#1c1c1e'};border:2.5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3)"></div>`,
+    iconSize:[kind==='base'?18:13,kind==='base'?18:13],
+    iconAnchor:[kind==='base'?9:6.5,kind==='base'?9:6.5]
   });
-  Object.entries({
-    'San Antonio — Home Base':['sanantonio',true],'Houston':['houston'],'Austin':['austin'],
-    'Dallas':['dallas'],'El Paso':['elpaso'],'Lubbock':['lubbock'],
-    'Amarillo':['amarillo'],'Brownsville':['brownsville'],
-    'Corpus Christi':['corpus'],'Laredo':['laredo']
-  }).forEach(([name,[key,gold]])=>{
-    L.marker(cities[key],{icon:dot(gold)}).addTo(map).bindTooltip(name,{direction:'top',offset:[0,-8]});
+  [
+    ['San Antonio — company base','sanantonio','base'],
+    ['Austin — primary market','austin','primary'],
+    ['Laredo — primary market','laredo','primary'],
+    ['Houston — extended market','houston','ext'],
+    ['Dallas-Fort Worth — extended market','dallas','ext'],
+    ['Corpus Christi — extended market','corpus','ext'],
+    ['McAllen / Rio Grande Valley — extended market','mcallen','ext']
+  ].forEach(([name,key,kind])=>{
+    L.marker(cities[key],{icon:dot(kind)}).addTo(map).bindTooltip(name,{direction:'top',offset:[0,-8]});
   });
-  // animate gold dashes
   let dashOff=0;
   setInterval(()=>{
     dashOff-=1;
     document.querySelectorAll('#txmap .route-anim').forEach(p=>p.style.strokeDashoffset=dashOff);
   },60);
-
-  // ─── Scroll truck: starts from hero position, follows S-curve ───
-  (function(){
-    const heroTruck = document.querySelector('.hero .truck-svg');
-    if(!heroTruck) return;
-
-    const isMobile = ()=> window.innerWidth < 768;
-    const truckW   = ()=> isMobile() ? 110 : 200;
-    const amplitude= ()=> isMobile() ?  18 :  30;
-
-    const ft = heroTruck.cloneNode(true);
-    ft.style.cssText = 'position:fixed;z-index:0;opacity:0;pointer-events:none;animation:none;transform:translate(-50%,-50%) scaleX(-1);will-change:left,top,opacity;transition:transform 0.4s ease;';
-    ft.style.width = truckW() + 'px';
-    document.body.appendChild(ft);
-
-    // save original text transforms for direction flipping
-    const ftTexts = ft.querySelectorAll('text');
-    ftTexts.forEach(t => { t.dataset.orig = t.getAttribute('transform') || ''; });
-
-    const hero = document.getElementById('home');
-    let startX = null, startY = null, lastDir = null, lastX = null;
-
-    function tick(){
-      const hb = hero.getBoundingClientRect().bottom;
-      const maxScroll = document.body.scrollHeight - window.innerHeight;
-      if(maxScroll <= 0) return;
-
-      const t = Math.min(window.scrollY / maxScroll, 1);
-
-      const fadeIn  = Math.min(Math.max((window.innerHeight - hb) / window.innerHeight, 0) * 3, 1);
-      const opacity = fadeIn * 0.75;
-
-      if(!startX && fadeIn > 0) {
-        const r = heroTruck.getBoundingClientRect();
-        startX = (r.left + r.width  / 2) / window.innerWidth  * 100;
-        startY = (r.top  + r.height / 2) / window.innerHeight * 100;
-      }
-
-      if(!startX) { ft.style.opacity = 0; return; }
-
-      // ── Mobile: quickly park top-right below the header, then stay ──
-      if(isMobile()){
-        const p      = Math.min(t / 0.15, 1);     // reaches its spot fast (by 15% scroll)
-        const e      = p*p*(3-2*p);               // smoothstep
-        const yStart = 70,  yEnd = 13;            // rises up to just below the header (vh)
-        const xEnd   = 80;                        // settles to the right (vw)
-        const y      = yStart + (yEnd - yStart) * e;
-        const x      = startX + (xEnd - startX) * e;
-        const shrink = 1 - e * 0.7;               // 1 → 0.3 as it parks
-        ft.style.zIndex  = 3;
-        ft.style.width   = truckW() + 'px';
-        ft.style.left    = x + 'vw';
-        ft.style.top     = y + 'vh';
-        ft.style.opacity = opacity;               // stays visible, parked
-        ft.style.transform = `translate(-50%,-50%) scaleX(-1) scale(${shrink})`;
-        if(lastDir !== -1){
-          lastDir = -1;
-          ftTexts.forEach(el => el.setAttribute('transform', el.dataset.orig));
-        }
-        return;
-      }
-
-      const xLeft = 8, xRight = 90;
-      let x;
-      if(t <= 0.5){
-        const p = t / 0.5, e = p*p*(3-2*p);
-        x = startX*(1-e) + xLeft*e;
-      } else {
-        const p = (t-0.5)/0.5, e = p*p*(3-2*p);
-        x = xLeft*(1-e) + xRight*e;
-      }
-      const y = Math.min(startY + t * (70 - startY), 70);
-
-      // Face the direction of travel so scrolling back up flips the truck
-      // around (drives forward) instead of reversing along the path.
-      let scaleX = lastDir || -1;
-      if(lastX !== null){
-        if(x > lastX + 0.05)      scaleX = 1;   // moving right → face right
-        else if(x < lastX - 0.05) scaleX = -1;  // moving left  → face left
-      }
-      lastX = x;
-
-      if(scaleX !== lastDir){
-        lastDir = scaleX;
-        ftTexts.forEach(el => {
-          if(scaleX === -1){
-            el.setAttribute('transform', el.dataset.orig);
-          } else {
-            el.setAttribute('transform', '');
-          }
-        });
-      }
-
-      ft.style.width     = truckW() + 'px';
-      ft.style.left      = x + 'vw';
-      ft.style.top       = y + 'vh';
-      ft.style.opacity   = opacity;
-      ft.style.transform = `translate(-50%,-50%) scaleX(${scaleX})`;
-    }
-
-    window.addEventListener('scroll', tick, {passive:true});
-    window.addEventListener('resize', tick);
-    tick();
-  })();
+  const marketBounds = L.latLngBounds(Object.values(cities));
+  function fitMarkets(){
+    map.invalidateSize();
+    map.fitBounds(marketBounds, {padding:[36,36], maxZoom:7});
+  }
+  setTimeout(fitMarkets, 300);
+  window.addEventListener('resize', fitMarkets);
 </script>
 </body>
 </html>
