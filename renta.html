@@ -231,19 +231,19 @@
 
 <nav>
   <div class="nav-inner" id="navInner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="/">
       <div class="brand-name">Paps Texas Logistics LLC</div>
       <div class="brand-numbers"><span>MC 70352001</span><span>DOT 7079976</span></div>
     </a>
     <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span><span></span><span></span></button>
     <div class="nav-links" id="navLinks">
-      <a href="index.html">Home</a>
-      <a href="index.html#services">Services</a>
-      <a href="index.html#equipment">Equipment</a>
-      <a href="index.html#coverage">Service Areas</a>
-      <a href="index.html#about">About Us</a>
-      <a href="renta.html" class="active" aria-current="page">Rental</a>
-      <a href="index.html#contact">Contact</a>
+      <a href="/">Home</a>
+      <a href="/services">Services</a>
+      <a href="/equipment">Equipment</a>
+      <a href="/service-areas">Service Areas</a>
+      <a href="/about">About Us</a>
+      <a href="/renta.html" class="active" aria-current="page">Rental</a>
+      <a href="/contact">Contact</a>
     </div>
     <a href="#request" class="nav-cta"><span class="cta-full">Request a Rental</span><span class="cta-short">Rental</span></a>
   </div>
@@ -261,7 +261,7 @@
         <div class="hero-btns">
           <a class="btn-hero" href="#request">Request a Rental</a>
           <a class="btn-hero-ghost" href="tel:+12107497995">Call Now</a>
-          <a class="btn-hero-ghost" href="index.html">View Logistics</a>
+          <a class="btn-hero-ghost" href="/">View Logistics</a>
         </div>
       </div>
       <figure class="hero-photo">
@@ -396,7 +396,7 @@
         </div>
         <div class="glass-card">
           <p>Use the form to request the box truck rental. To quote a cargo van shipment, use the logistics page.</p>
-          <p><a href="index.html#quote">Request a freight quote</a></p>
+          <p><a href="/quote">Request a freight quote</a></p>
         </div>
       </div>
     </div>
@@ -413,20 +413,20 @@
       <div class="foot-col">
         <h4>Navigation</h4>
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="index.html#services">Services</a></li>
-          <li><a href="index.html#equipment">Equipment</a></li>
-          <li><a href="renta.html">Rental</a></li>
-          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="/">Home</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/equipment">Equipment</a></li>
+          <li><a href="/renta.html">Rental</a></li>
+          <li><a href="/contact">Contact</a></li>
         </ul>
       </div>
       <div class="foot-col">
         <h4>Company</h4>
         <ul>
           <li><a href="#request">Request a Rental</a></li>
-          <li><a href="index.html#quote">Request a Quote</a></li>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="terms.html">Terms and Conditions</a></li>
+          <li><a href="/quote">Request a Quote</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms and Conditions</a></li>
           <li><a href="tel:+12107497995">+1 (210) 749-7995</a></li>
         </ul>
       </div>
@@ -538,7 +538,7 @@
     delete payload.website;
 
     try {
-      const res = await fetch('send.php', {
+      const res = await fetch('/send.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload)
